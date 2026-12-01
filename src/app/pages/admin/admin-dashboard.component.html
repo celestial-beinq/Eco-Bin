@@ -260,7 +260,9 @@
                 </svg>
               </span>
               <span class="nav-text">Notifications</span>
-              <span class="nav-count-pill warning">2</span>
+              @if (unreadNotificationsCount() > 0) {
+                <span class="nav-count-pill warning">{{ unreadNotificationsCount() }}</span>
+              }
             </a>
           </li>
 
@@ -342,27 +344,40 @@
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
               <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
             </svg>
-            <span class="notif-badge">2</span>
+            <span class="notif-badge">{{ unreadNotificationsCount() }}</span>
           </button>
 
           @if (notificationsOpen()) {
             <div class="notif-dropdown">
               <div class="notif-dropdown-header">
-                <strong>Live Fleet Notifications (2)</strong>
+                <strong>Live Fleet Notifications ({{ unreadNotificationsCount() }})</strong>
+                <button type="button" class="btn-dropdown-mark-read" (click)="markAllNotificationsAsRead()">Mark read</button>
               </div>
-              <div class="notif-item">
-                <span class="notif-dot ok"></span>
-                <div>
-                  <p class="notif-text"><strong>EcoFleet Unit #04</strong> arrived at Oregun Material Recovery Yard with 8.0T diverted cardboard.</p>
-                  <span class="notif-time">8 mins ago</span>
-                </div>
+              <div class="notif-dropdown-body">
+                @for (item of recentNotifications(); track item.id) {
+                  <div class="notif-item" [class.is-unread]="!item.read" (click)="viewNotificationDetails(item)">
+                    <span 
+                      class="notif-dot" 
+                      [class.alert]="item.severity === 'critical'"
+                      [class.warning]="item.severity === 'warning'"
+                      [class.ok]="item.severity === 'success'"
+                      [class.info]="item.severity === 'info'"
+                    ></span>
+                    <div>
+                      <p class="notif-text"><strong>{{ item.title }}</strong>: {{ item.message }}</p>
+                      <span class="notif-time">{{ item.timeAgo }}</span>
+                    </div>
+                  </div>
+                }
               </div>
-              <div class="notif-item">
-                <span class="notif-dot warning"></span>
-                <div>
-                  <p class="notif-text"><strong>Weighbridge Ticket ECB-1052:</strong> Gross weight 4,200 kg verified for Victoria Island Route.</p>
-                  <span class="notif-time">25 mins ago</span>
-                </div>
+              <div class="notif-dropdown-footer">
+                <button 
+                  type="button" 
+                  class="btn-dropdown-view-all"
+                  (click)="setSidebarItem('Notifications'); notificationsOpen.set(false)"
+                >
+                  Open Notifications Console →
+                </button>
               </div>
             </div>
           }
@@ -3347,78 +3362,562 @@
         </section>
       }
 
-      @if (activeSidebarItem() === 'Notifications' || activeSidebarItem() === 'Settings') {
-        <section class="dedicated-page-container">
+      <!-- ========================================================
+           PAGE 9: NOTIFICATIONS & DISPATCH ALERTS CONSOLE
+           Comprehensive operational notification and alert center
+           ======================================================== -->
+      @if (activeSidebarItem() === 'Notifications') {
+        <section class="dedicated-page-container notif-console-container">
+          
+          <!-- Page Header -->
           <div class="dedicated-header-card">
             <div class="dedicated-header-left">
-              <div class="dedicated-badge-pill"><span>SYSTEM</span></div>
-              <h2 class="dedicated-header-title">{{ activeSidebarItem() }} Console</h2>
-              <p class="dedicated-header-desc">Manage system configurations, alert rules, and dispatch team credentials.</p>
+              <div class="dedicated-badge-pill">
+                <span class="pulse-dot-green"></span>
+                <span>OPERATIONAL ALERTS &amp; BROADCAST CONSOLE</span>
+              </div>
+              <h2 class="dedicated-header-title">Notifications &amp; Operational Alert Center</h2>
+              <p class="dedicated-header-desc">
+                Live monitoring for smart bin fill thresholds, truck telematics alarms, weighbridge validations, client bookings, and system-wide service broadcasts.
+              </p>
+            </div>
+            <div class="dedicated-header-actions">
+              <button 
+                type="button" 
+                class="btn-dedicated-action secondary" 
+                (click)="markAllNotificationsAsRead()"
+                [disabled]="unreadNotificationsCount() === 0"
+                title="Mark all active notifications as read"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Mark all as read</span>
+              </button>
+              
+              <button type="button" class="btn-dedicated-action primary" (click)="openBroadcastModal()">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span>Broadcast Announcement</span>
+              </button>
             </div>
           </div>
-          <section class="summary-table-section">
-          <div class="summary-table-card">
+
+          <!-- KPI Summary Metrics Grid -->
+          <div class="workforce-kpi-grid cols-4 notif-kpi-grid">
             
-            <div class="table-scroll-wrapper">
-              <table class="summary-matrix-table">
+            <!-- 1. Total Notifications -->
+            <div class="workforce-kpi-card">
+              <div class="wf-kpi-icon-box total notif-kpi-blue">
+                <app-icon name="bell" [size]="20" />
+              </div>
+              <div class="wf-kpi-info">
+                <span class="wf-kpi-label">TOTAL NOTIFICATIONS</span>
+                <strong class="wf-kpi-val">{{ adminNotifications().length }} Alerts</strong>
+                <span class="wf-kpi-sub">Across 5 Lagos Zones</span>
+              </div>
+            </div>
+
+            <!-- 2. Critical & Action Required -->
+            <div class="workforce-kpi-card">
+              <div class="wf-kpi-icon-box notif-kpi-red">
+                <app-icon name="alert" [size]="20" />
+              </div>
+              <div class="wf-kpi-info">
+                <span class="wf-kpi-label">CRITICAL &amp; URGENT</span>
+                <strong class="wf-kpi-val text-danger">{{ criticalNotificationsCount() }} High Priority</strong>
+                <span class="wf-kpi-sub">Requires field dispatch</span>
+              </div>
+            </div>
+
+            <!-- 3. Unread Notifications -->
+            <div class="workforce-kpi-card">
+              <div class="wf-kpi-icon-box notif-kpi-amber">
+                <app-icon name="zap" [size]="20" />
+              </div>
+              <div class="wf-kpi-info">
+                <span class="wf-kpi-label">UNREAD ALERTS</span>
+                <strong class="wf-kpi-val text-amber">{{ unreadNotificationsCount() }} Unread</strong>
+                <span class="wf-kpi-sub">{{ unreadNotificationsCount() === 0 ? 'All caught up' : 'Pending review' }}</span>
+              </div>
+            </div>
+
+            <!-- 4. Broadcasts Active -->
+            <div class="workforce-kpi-card">
+              <div class="wf-kpi-icon-box notif-kpi-green">
+                <app-icon name="map-pin" [size]="20" />
+              </div>
+              <div class="wf-kpi-info">
+                <span class="wf-kpi-label">ACTIVE BROADCASTS</span>
+                <strong class="wf-kpi-val brand-accent">{{ totalBroadcastsCount() }} Bulletins</strong>
+                <span class="wf-kpi-sub">Citizen &amp; fleet advisories</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Main Feed & Table Card -->
+          <div class="dedicated-table-card">
+            
+            <!-- Toolbar & Filter Tabs -->
+            <div class="dedicated-toolbar notif-toolbar">
+              
+              <!-- Category Tabs -->
+              <div class="toolbar-filter-tabs">
+                <button 
+                  type="button" 
+                  class="filter-tab-btn" 
+                  [class.is-active]="notificationCategoryFilter() === 'All'"
+                  (click)="setNotificationCategoryFilter('All')"
+                >
+                  <span>All Alerts</span>
+                  <span class="filter-count-badge">{{ categoryNotificationCounts().all }}</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  class="filter-tab-btn" 
+                  [class.is-active]="notificationCategoryFilter() === 'Fleet & Telemetry'"
+                  (click)="setNotificationCategoryFilter('Fleet & Telemetry')"
+                >
+                  <app-icon name="truck" [size]="14" />
+                  <span>Fleet &amp; Telemetry</span>
+                  <span class="filter-count-badge">{{ categoryNotificationCounts().fleet }}</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  class="filter-tab-btn" 
+                  [class.is-active]="notificationCategoryFilter() === 'Collection Requests'"
+                  (click)="setNotificationCategoryFilter('Collection Requests')"
+                >
+                  <app-icon name="trash" [size]="14" />
+                  <span>Collection Requests</span>
+                  <span class="filter-count-badge">{{ categoryNotificationCounts().requests }}</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  class="filter-tab-btn" 
+                  [class.is-active]="notificationCategoryFilter() === 'Billing & Invoices'"
+                  (click)="setNotificationCategoryFilter('Billing & Invoices')"
+                >
+                  <app-icon name="receipt" [size]="14" />
+                  <span>Billing &amp; Invoices</span>
+                  <span class="filter-count-badge">{{ categoryNotificationCounts().billing }}</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  class="filter-tab-btn" 
+                  [class.is-active]="notificationCategoryFilter() === 'Broadcasts & ESG'"
+                  (click)="setNotificationCategoryFilter('Broadcasts & ESG')"
+                >
+                  <app-icon name="road" [size]="14" />
+                  <span>Broadcasts &amp; ESG</span>
+                  <span class="filter-count-badge">{{ categoryNotificationCounts().broadcasts }}</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  class="filter-tab-btn" 
+                  [class.is-active]="notificationCategoryFilter() === 'System Alerts'"
+                  (click)="setNotificationCategoryFilter('System Alerts')"
+                >
+                  <app-icon name="info" [size]="14" />
+                  <span>System</span>
+                  <span class="filter-count-badge">{{ categoryNotificationCounts().system }}</span>
+                </button>
+              </div>
+
+              <!-- Search and Dropdown Controls -->
+              <div class="toolbar-controls-row">
                 
-                <!-- Upper Tier: Key Performance Indicators -->
+                <!-- Search Input -->
+                <div class="toolbar-search-box notif-search-box">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input 
+                    type="text" 
+                    placeholder="Search by title, vehicle, customer, or LGA..." 
+                    [ngModel]="notificationSearchQuery()"
+                    (ngModelChange)="notificationSearchQuery.set($event); notificationsPager.reset()"
+                  />
+                  @if (notificationSearchQuery()) {
+                    <button type="button" class="btn-clear-search" (click)="notificationSearchQuery.set(''); notificationsPager.reset()">✕</button>
+                  }
+                </div>
+
+                <!-- Severity Filter -->
+                <div class="toolbar-select-wrap">
+                  <select 
+                    class="toolbar-select"
+                    [ngModel]="notificationSeverityFilter()"
+                    (ngModelChange)="setNotificationSeverityFilter($event)"
+                  >
+                    <option value="All">All Severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="warning">Warning</option>
+                    <option value="info">Info</option>
+                    <option value="success">Success / OK</option>
+                  </select>
+                </div>
+
+                <!-- Read Status Filter -->
+                <div class="toolbar-select-wrap">
+                  <select 
+                    class="toolbar-select"
+                    [ngModel]="notificationStatusFilter()"
+                    (ngModelChange)="setNotificationStatusFilter($event)"
+                  >
+                    <option value="All">All Status</option>
+                    <option value="Unread">Unread Only</option>
+                    <option value="Read">Read / Acknowledged</option>
+                  </select>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Multi-Select Bulk Actions Bar -->
+            @if (selectedNotificationIds().length > 0) {
+              <div class="notif-bulk-bar">
+                <div class="bulk-bar-left">
+                  <span class="bulk-count-pill">{{ selectedNotificationIds().length }} selected</span>
+                  <span class="bulk-desc">Perform batch actions on selected notifications</span>
+                </div>
+                <div class="bulk-bar-actions">
+                  <button type="button" class="btn-bulk-action" (click)="bulkMarkAsRead()">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Mark as Read</span>
+                  </button>
+                  <button type="button" class="btn-bulk-action danger" (click)="bulkDeleteNotifications()">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>Delete</span>
+                  </button>
+                  <button type="button" class="btn-bulk-cancel" (click)="selectedNotificationIds.set([])">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            }
+
+            <!-- Notification Feed / Table -->
+            <div class="table-responsive-wrapper notif-table-wrapper">
+              <table class="ecobin-data-table notif-data-table">
                 <thead>
-                  <tr class="matrix-head-row">
-                    <th class="matrix-cell">
-                      <span class="matrix-metric-label">REGISTERED CUSTOMERS</span>
-                      <div class="matrix-metric-value brand-accent">{{ overviewStats().registeredCustomers }}</div>
+                  <tr>
+                    <th style="width: 44px; text-align: center;">
+                      <input 
+                        type="checkbox" 
+                        class="notif-checkbox"
+                        [checked]="areAllNotificationsSelected()"
+                        (change)="toggleSelectAllNotifications()"
+                        title="Select / Deselect all visible on this page"
+                      />
                     </th>
-                    <th class="matrix-cell">
-                      <span class="matrix-metric-label">COLLECTION REQUESTS</span>
-                      <div class="matrix-metric-value">{{ overviewStats().collectionRequests }}</div>
-                    </th>
-                    <th class="matrix-cell">
-                      <span class="matrix-metric-label">PENDING REQUESTS</span>
-                      <div class="matrix-metric-value text-amber">{{ overviewStats().pendingRequests }}</div>
-                    </th>
-                    <th class="matrix-cell">
-                      <span class="matrix-metric-label">ACTIVE VEHICLES</span>
-                      <div class="matrix-metric-value">{{ overviewStats().activeVehicles }}</div>
-                    </th>
-                    <th class="matrix-cell">
-                      <span class="matrix-metric-label">TOTAL REVENUE</span>
-                      <div class="matrix-metric-value brand-accent">{{ overviewStats().totalRevenue }}</div>
-                    </th>
+                    <th style="width: 110px;">Severity</th>
+                    <th>Alert Subject &amp; Details</th>
+                    <th style="width: 180px;">Entity / Source</th>
+                    <th style="width: 140px;">Location</th>
+                    <th style="width: 120px;">Time</th>
+                    <th style="width: 170px; text-align: right;">Actions</th>
                   </tr>
                 </thead>
-
-                <!-- Lower Tier: Route Operation Metadata -->
                 <tbody>
-                  <tr class="matrix-body-row">
-                    <td class="matrix-cell meta">
-                      <span class="matrix-meta-label">START DATE</span>
-                      <span class="matrix-meta-val">{{ overviewStats().startDate }}</span>
-                    </td>
-                    <td class="matrix-cell meta">
-                      <span class="matrix-meta-label">TARGET COMPLETION</span>
-                      <span class="matrix-meta-val">{{ overviewStats().targetDate }}</span>
-                    </td>
-                    <td class="matrix-cell meta">
-                      <span class="matrix-meta-label">ZONE / LOCATION</span>
-                      <span class="matrix-meta-val truncate" [title]="overviewStats().zoneLocation">{{ overviewStats().zoneLocation }}</span>
-                    </td>
-                    <td class="matrix-cell meta">
-                      <span class="matrix-meta-label">MANIFEST ID</span>
-                      <span class="matrix-meta-val font-mono">{{ overviewStats().manifestId }}</span>
-                    </td>
-                    <td class="matrix-cell meta">
-                      <span class="matrix-meta-label">OPERATIONS LEAD</span>
-                      <span class="matrix-meta-val">{{ overviewStats().operationsLead }}</span>
-                    </td>
-                  </tr>
-                </tbody>
+                  @for (n of notificationsPager.rows(); track n.id) {
+                    <tr 
+                      class="notif-table-row" 
+                      [class.is-unread]="!n.read"
+                      [class.is-selected]="isNotificationSelected(n.id)"
+                    >
+                      <!-- Checkbox -->
+                      <td style="text-align: center;">
+                        <input 
+                          type="checkbox" 
+                          class="notif-checkbox"
+                          [checked]="isNotificationSelected(n.id)"
+                          (change)="toggleSelectNotification(n.id)"
+                        />
+                      </td>
 
+                      <!-- Severity Badge -->
+                      <td>
+                        <span 
+                          class="notif-severity-pill"
+                          [class.sev-critical]="n.severity === 'critical'"
+                          [class.sev-warning]="n.severity === 'warning'"
+                          [class.sev-info]="n.severity === 'info'"
+                          [class.sev-success]="n.severity === 'success'"
+                        >
+                          <span class="sev-dot"></span>
+                          <span>{{ n.severity | uppercase }}</span>
+                        </span>
+                      </td>
+
+                      <!-- Alert Title & Message -->
+                      <td>
+                        <div class="notif-cell-main">
+                          <div class="notif-cell-head">
+                            <span class="notif-cat-tag">{{ n.category }}</span>
+                            @if (n.pinned) {
+                              <span class="notif-pin-badge">PINNED</span>
+                            }
+                            @if (!n.read) {
+                              <span class="notif-unread-glow">NEW</span>
+                            }
+                          </div>
+                          <div 
+                            class="notif-title-text" 
+                            (click)="viewNotificationDetails(n)"
+                            title="Click to view full alert details"
+                          >
+                            {{ n.title }}
+                          </div>
+                          <p class="notif-desc-text">{{ n.message }}</p>
+                        </div>
+                      </td>
+
+                      <!-- Entity & Source -->
+                      <td>
+                        <div class="notif-entity-cell">
+                          <strong class="entity-name">{{ n.targetEntity || 'System Wide' }}</strong>
+                          <span class="source-tag">
+                            <app-icon name="zap" [size]="11" />
+                            <span>{{ n.source || 'Eco-Bin OS' }}</span>
+                          </span>
+                        </div>
+                      </td>
+
+                      <!-- Zone / Location -->
+                      <td>
+                        <div class="notif-loc-cell">
+                          <span class="loc-text">{{ n.zone || 'Lagos Metropolitan' }}</span>
+                        </div>
+                      </td>
+
+                      <!-- Time -->
+                      <td>
+                        <span class="notif-timestamp" [title]="n.timestamp">{{ n.timeAgo }}</span>
+                      </td>
+
+                      <!-- Actions -->
+                      <td style="text-align: right;">
+                        <div class="notif-actions-cell">
+                          @if (n.actionRequired && n.actionLabel) {
+                            <button 
+                              type="button" 
+                              class="btn-notif-action-direct"
+                              [class.btn-crit]="n.severity === 'critical'"
+                              [class.btn-warn]="n.severity === 'warning'"
+                              (click)="handleNotificationAction(n)"
+                              [title]="n.actionLabel"
+                            >
+                              <span>{{ n.actionLabel }}</span>
+                            </button>
+                          }
+                          <button 
+                            type="button" 
+                            class="btn-notif-icon-action"
+                            (click)="toggleNotificationRead(n.id)"
+                            [title]="n.read ? 'Mark as unread' : 'Mark as read'"
+                          >
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                              @if (n.read) {
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                              } @else {
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                              }
+                            </svg>
+                          </button>
+                          <button 
+                            type="button" 
+                            class="btn-notif-icon-action delete"
+                            (click)="deleteNotification(n.id)"
+                            title="Dismiss notification"
+                          >
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                              <line x1="18" y1="6" x2="6" y2="18"></line>
+                              <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="7" class="table-empty-cell notif-empty-state">
+                        <div class="notif-empty-box">
+                          <div class="empty-icon-wrap"><app-icon name="bell" [size]="28" /></div>
+                          <h4>No Notifications Found</h4>
+                          <p>There are no operational alerts matching your filter criteria or search query.</p>
+                          <button 
+                            type="button" 
+                            class="btn-dedicated-action secondary"
+                            (click)="notificationCategoryFilter.set('All'); notificationSeverityFilter.set('All'); notificationStatusFilter.set('All'); notificationSearchQuery.set(''); notificationsPager.reset()"
+                          >
+                            Reset All Filters
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
               </table>
             </div>
 
+            <!-- Table Pager -->
+            <app-table-pager [pager]="notificationsPager" label="notifications" />
+
           </div>
+
         </section>
+      }
+
+      <!-- ========================================================
+           PAGE 10: SETTINGS CONSOLE (DEDICATED)
+           ======================================================== -->
+      @if (activeSidebarItem() === 'Settings') {
+        <section class="dedicated-page-container settings-console-container">
+          
+          <div class="dedicated-header-card">
+            <div class="dedicated-header-left">
+              <div class="dedicated-badge-pill">
+                <span>SYSTEM CONFIGURATION</span>
+              </div>
+              <h2 class="dedicated-header-title">Platform Settings &amp; Operational Parameters</h2>
+              <p class="dedicated-header-desc">
+                Configure alert thresholds, automated hauler dispatch triggers, LAWMA regulatory integrations, and operator credentials.
+              </p>
+            </div>
+            <div class="dedicated-header-actions">
+              <button type="button" class="btn-dedicated-action primary" (click)="triggerToast('Settings preferences saved successfully.')">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Save Preferences</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Settings Grid -->
+          <div class="settings-sections-grid">
+            
+            <!-- Card 1: Alert & Dispatch Rules -->
+            <div class="settings-card">
+              <div class="settings-card-head">
+                <div class="settings-card-icon"><app-icon name="alert" [size]="18" /></div>
+                <div>
+                  <h3 class="settings-card-title">Telemetry &amp; Fill-Level Triggers</h3>
+                  <p class="settings-card-sub">Automatic thresholds that fire notifications to dispatch teams.</p>
+                </div>
+              </div>
+              <div class="settings-card-body">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Smart Bin Warning Threshold</strong>
+                    <span class="setting-desc">Triggers warning alert on console when ultrasonic fill sensor exceeds this level.</span>
+                  </div>
+                  <div class="setting-val-badge">85% Fill</div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Critical Emergency Dispatch Threshold</strong>
+                    <span class="setting-desc">Auto-flags compactor skip for immediate crew rerouting to prevent overflow.</span>
+                  </div>
+                  <div class="setting-val-badge critical">95% Fill</div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Compactor Hydraulic Overheat Alert</strong>
+                    <span class="setting-desc">Telemetry cutoff notification when hydraulic line temperature reaches critical point.</span>
+                  </div>
+                  <div class="setting-val-badge">92°C</div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Geofence Route Deviation Tolerance</strong>
+                    <span class="setting-desc">Allowed distance truck can deviate from route manifest before raising alert.</span>
+                  </div>
+                  <div class="setting-val-badge">450 meters</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Notification Delivery & Communications -->
+            <div class="settings-card">
+              <div class="settings-card-head">
+                <div class="settings-card-icon"><app-icon name="bell" [size]="18" /></div>
+                <div>
+                  <h3 class="settings-card-title">Notification Channels &amp; Broadcasts</h3>
+                  <p class="settings-card-sub">Outbound notification channels for citizen clients and field staff.</p>
+                </div>
+              </div>
+              <div class="settings-card-body">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">SMS Dispatch Gateway</strong>
+                    <span class="setting-desc">Sends SMS advisories to verified customer phone numbers on route delays.</span>
+                  </div>
+                  <span class="setting-toggle-pill active">Enabled (Africa's Talking)</span>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Driver Terminal Push Notifications</strong>
+                    <span class="setting-desc">Delivers real-time rerouting requests to in-cab driver tablets.</span>
+                  </div>
+                  <span class="setting-toggle-pill active">Active (FCM)</span>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Overdue Invoicing Auto-Alert</strong>
+                    <span class="setting-desc">Generates console notification when commercial account passes 5-day grace period.</span>
+                  </div>
+                  <span class="setting-toggle-pill active">Enabled</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Regulatory & Agency Credentials -->
+            <div class="settings-card">
+              <div class="settings-card-head">
+                <div class="settings-card-icon"><app-icon name="building" [size]="18" /></div>
+                <div>
+                  <h3 class="settings-card-title">Regulatory Authority &amp; System Health</h3>
+                  <p class="settings-card-sub">Accreditation parameters and upstream API connections.</p>
+                </div>
+              </div>
+              <div class="settings-card-body">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">LAWMA PSP Operating Permit</strong>
+                    <span class="setting-desc">Accredited private sector participant concession license.</span>
+                  </div>
+                  <span class="font-mono text-brand">LAWMA/PSP/2026/041-ETH</span>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Oregun MRF Weighbridge Synced</strong>
+                    <span class="setting-desc">Direct scale bridge telemetry link for gross &amp; tare tonnage.</span>
+                  </div>
+                  <span class="setting-toggle-pill active">Connected (Live)</span>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong class="setting-name">Timezone &amp; Operational Clock</strong>
+                    <span class="setting-desc">Municipal schedule baseline for dispatch cycles.</span>
+                  </div>
+                  <span class="font-mono">Africa/Lagos (WAT, UTC+1)</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
         </section>
       }
 </main>
@@ -4155,6 +4654,161 @@
             <app-icon name="calendar-plus" [size]="14" /> Dispatch Extra Pickup
           </button>
           <button type="button" class="btn-modal-cancel" (click)="closeCustomerDetailsModal()">Close Profile</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- MODAL: BROADCAST ANNOUNCEMENT -->
+  @if (broadcastModalOpen()) {
+    <div class="modal-backdrop" (click)="closeBroadcastModal()">
+      <div class="modal-card modal-card-md" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <div>
+            <h3>Broadcast Operational Announcement</h3>
+            <p class="modal-subhead">Deploy real-time alerts across SMS, citizen web apps, and driver terminals.</p>
+          </div>
+          <button type="button" class="btn-close-modal" (click)="closeBroadcastModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12 form-group-modal">
+              <label>Alert Title / Headline <span class="text-danger">*</span></label>
+              <input 
+                type="text" 
+                class="modal-input" 
+                placeholder="e.g. Heavy Rain: Lekki Corridor Sweep Rescheduled to 3 PM"
+                [(ngModel)]="broadcastForm.title"
+              />
+            </div>
+
+            <div class="col-12 col-md-6 form-group-modal">
+              <label>Target Audience</label>
+              <select class="modal-select" [(ngModel)]="broadcastForm.targetAudience">
+                <option value="All Residents & Commercial Accounts">All Residents & Commercial Accounts</option>
+                <option value="Commercial & Industrial Facilities Only">Commercial & Industrial Facilities Only</option>
+                <option value="Active Drivers & Sweeper Crews">Active Drivers & Sweeper Crews</option>
+                <option value="Residential Customers Only">Residential Customers Only</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6 form-group-modal">
+              <label>Delivery Channel</label>
+              <select class="modal-select" [(ngModel)]="broadcastForm.channel">
+                <option value="In-App + SMS Dispatch">In-App + SMS Dispatch</option>
+                <option value="In-App Advisory Only">In-App Advisory Only</option>
+                <option value="Driver Terminal Push (Cab Tablet)">Driver Terminal Push (Cab Tablet)</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6 form-group-modal">
+              <label>Alert Urgency / Severity</label>
+              <select class="modal-select" [(ngModel)]="broadcastForm.severity">
+                <option value="warning">Warning / Operational Notice</option>
+                <option value="critical">Critical / Emergency Road Disruption</option>
+                <option value="info">Info / General Update</option>
+                <option value="success">Success / Service Restored</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6 form-group-modal">
+              <label>Impacted Zone / LGA</label>
+              <select class="modal-select" [(ngModel)]="broadcastForm.zone">
+                <option value="All Lagos Zones">All Lagos Zones</option>
+                <option value="Victoria Island & Lekki Phase 1">Victoria Island & Lekki Phase 1</option>
+                <option value="Ikeja Central & Oregun">Ikeja Central & Oregun</option>
+                <option value="Surulere & Lagos Mainland">Surulere & Lagos Mainland</option>
+                <option value="Lagos Island & Ikoyi">Lagos Island & Ikoyi</option>
+              </select>
+            </div>
+
+            <div class="col-12 form-group-modal">
+              <label>Detailed Advisory Body <span class="text-danger">*</span></label>
+              <textarea 
+                rows="4" 
+                class="modal-input" 
+                placeholder="Specify precise cause, anticipated delay times, alternative waste drop locations, or safety instructions for citizens and crew..."
+                [(ngModel)]="broadcastForm.message"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-modal-cancel" (click)="closeBroadcastModal()">Cancel</button>
+          <button type="button" class="btn-modal-save" (click)="submitBroadcast()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Deploy Broadcast Alert</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- MODAL: NOTIFICATION DETAILS & TELEMETRY -->
+  @if (selectedNotificationDetails(); as n) {
+    <div class="modal-backdrop" (click)="closeNotificationDetails()">
+      <div class="modal-card modal-card-md" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <div class="d-flex align-items-center gap-2">
+            <span 
+              class="notif-severity-pill"
+              [class.sev-critical]="n.severity === 'critical'"
+              [class.sev-warning]="n.severity === 'warning'"
+              [class.sev-info]="n.severity === 'info'"
+              [class.sev-success]="n.severity === 'success'"
+            >
+              <span class="sev-dot"></span>
+              <span>{{ n.severity | uppercase }}</span>
+            </span>
+            <span class="notif-cat-tag">{{ n.category }}</span>
+          </div>
+          <button type="button" class="btn-close-modal" (click)="closeNotificationDetails()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="notif-modal-detail">
+            <h3 class="notif-modal-title">{{ n.title }}</h3>
+            <p class="notif-modal-desc">{{ n.message }}</p>
+
+            <div class="notif-detail-grid">
+              <div class="notif-detail-item">
+                <span class="detail-label">Associated Entity</span>
+                <strong class="detail-val">{{ n.targetEntity || 'None / System Wide' }}</strong>
+              </div>
+              <div class="notif-detail-item">
+                <span class="detail-label">Zone / Coverage</span>
+                <strong class="detail-val">{{ n.zone || 'Metropolitan Lagos' }}</strong>
+              </div>
+              <div class="notif-detail-item">
+                <span class="detail-label">Originating Source</span>
+                <strong class="detail-val">{{ n.source || 'Eco-Bin OS' }}</strong>
+              </div>
+              <div class="notif-detail-item">
+                <span class="detail-label">Timestamp</span>
+                <strong class="detail-val">{{ n.timeAgo }}</strong>
+              </div>
+            </div>
+
+            @if (n.actionRequired && n.actionLabel) {
+              <div class="notif-action-callout" [class.crit]="n.severity === 'critical'">
+                <div class="callout-text">
+                  <strong>Action Required:</strong> This event flagged an operational condition requiring administrator review or dispatch intervention.
+                </div>
+                <button type="button" class="btn-dedicated-action primary" (click)="handleNotificationAction(n); closeNotificationDetails()">
+                  {{ n.actionLabel }} →
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="modal-foot justify-content-between">
+          <button 
+            type="button" 
+            class="btn-service-action"
+            (click)="toggleNotificationRead(n.id); closeNotificationDetails()"
+          >
+            <span>{{ n.read ? 'Mark as Unread' : 'Mark as Read' }}</span>
+          </button>
+          <button type="button" class="btn-modal-cancel" (click)="closeNotificationDetails()">Close</button>
         </div>
       </div>
     </div>

@@ -274,6 +274,24 @@ export interface CollectionRequestRecord {
   truckId?: string;
 }
 
+export interface AdminNotification {
+  id: string;
+  title: string;
+  message: string;
+  category: 'Fleet & Telemetry' | 'Collection Requests' | 'Billing & Invoices' | 'Broadcasts & ESG' | 'System Alerts';
+  severity: 'critical' | 'warning' | 'info' | 'success';
+  timestamp: string;
+  timeAgo: string;
+  targetEntity?: string;
+  zone?: string;
+  read: boolean;
+  pinned?: boolean;
+  actionRequired?: boolean;
+  actionLabel?: string;
+  actionType?: 'dispatch' | 'view_invoice' | 'view_request' | 'resolve' | 'telemetry';
+  source?: string;
+}
+
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
@@ -3404,6 +3422,245 @@ export class AdminDashboardComponent {
     }, 3500);
   }
 
+  // ==========================================
+  // NOTIFICATIONS & OPERATIONAL ALERT CENTER
+  // ==========================================
+  adminNotifications = signal<AdminNotification[]>([
+    {
+      id: 'notif-1',
+      title: 'Smart Bin Overflow Alert: 94% Capacity Exceeded',
+      message: '1004 Housing Estate skip #03 reached high-capacity threshold. Immediate hauler evacuation recommended to avoid street spillage.',
+      category: 'Collection Requests',
+      severity: 'critical',
+      timestamp: '2026-11-29T10:14:00',
+      timeAgo: '12 mins ago',
+      targetEntity: '1004 Housing Estate (Skip #03)',
+      zone: 'Victoria Island',
+      read: false,
+      pinned: true,
+      actionRequired: true,
+      actionLabel: 'Dispatch Priority Hauler',
+      actionType: 'dispatch',
+      source: 'IoT Fill Sensor'
+    },
+    {
+      id: 'notif-2',
+      title: 'Weighbridge Ticket Verification Pending',
+      message: 'Ticket ECB-1052: Gross weight 4,200 kg verified at Oregun Material Recovery Yard for Victoria Island municipal route.',
+      category: 'Fleet & Telemetry',
+      severity: 'warning',
+      timestamp: '2026-11-29T09:48:00',
+      timeAgo: '38 mins ago',
+      targetEntity: 'Weighbridge ECB-1052',
+      zone: 'Oregun / Ikeja',
+      read: false,
+      pinned: true,
+      actionRequired: true,
+      actionLabel: 'Approve Ticket',
+      actionType: 'resolve',
+      source: 'LAWMA Weighbridge API'
+    },
+    {
+      id: 'notif-3',
+      title: 'Compactor Hydraulic Temperature Warning',
+      message: 'EcoFleet Unit #04 (LKK-401-VI) hydraulic oil sensor reading 92°C during heavy compaction cycle on Ozumba Mbadiwe.',
+      category: 'Fleet & Telemetry',
+      severity: 'critical',
+      timestamp: '2026-11-29T09:15:00',
+      timeAgo: '1 hr ago',
+      targetEntity: 'ECB-TRK-04 (LKK-401-VI)',
+      zone: 'Victoria Island',
+      read: false,
+      actionRequired: true,
+      actionLabel: 'Depot Diagnostic',
+      actionType: 'telemetry',
+      source: 'OBD-II Telematics'
+    },
+    {
+      id: 'notif-4',
+      title: 'Flash Flood Route Advisory & Delay Notice',
+      message: 'Heavy flash rains along Lekki-Epe Expressway corridor. Afternoon sweep schedules delayed 75 mins for crew safety.',
+      category: 'Broadcasts & ESG',
+      severity: 'warning',
+      timestamp: '2026-11-29T08:30:00',
+      timeAgo: '2 hrs ago',
+      targetEntity: 'Corridor Route #04',
+      zone: 'Lekki Phase 1 & VI',
+      read: false,
+      actionRequired: false,
+      actionLabel: 'View Advisory Log',
+      actionType: 'resolve',
+      source: 'Admin Operations'
+    },
+    {
+      id: 'notif-5',
+      title: 'Commercial Account Invoice Payment Overdue',
+      message: 'Invoice #INV-2026-881 for Eko Atlantic Towers Facility (₦2,450,000) is 5 days past due date.',
+      category: 'Billing & Invoices',
+      severity: 'warning',
+      timestamp: '2026-11-29T07:45:00',
+      timeAgo: '3 hrs ago',
+      targetEntity: 'Eko Atlantic (#INV-2026-881)',
+      zone: 'Victoria Island',
+      read: true,
+      actionRequired: true,
+      actionLabel: 'Review Invoice',
+      actionType: 'view_invoice',
+      source: 'Automated Billing'
+    },
+    {
+      id: 'notif-6',
+      title: 'Material Recovery Target Achieved: Cardboard Diverted',
+      message: 'EcoFleet Unit #04 offloaded 8.0T clean cardboard at Oregun MRF. ESG landfill diversion milestone achieved for November.',
+      category: 'Broadcasts & ESG',
+      severity: 'success',
+      timestamp: '2026-11-29T07:05:00',
+      timeAgo: '4 hrs ago',
+      targetEntity: 'Oregun MRF Yard',
+      zone: 'Ikeja Central',
+      read: true,
+      actionRequired: false,
+      actionLabel: 'ESG Analytics',
+      actionType: 'resolve',
+      source: 'MRF Weigh Scale'
+    },
+    {
+      id: 'notif-7',
+      title: 'On-Demand Bulky Waste Removal Request',
+      message: 'Customer Chief Olatunbosun (VGC Estate) submitted priority booking for landscape tree clearing and green waste.',
+      category: 'Collection Requests',
+      severity: 'info',
+      timestamp: '2026-11-29T06:20:00',
+      timeAgo: '5 hrs ago',
+      targetEntity: 'Chief Olatunbosun (VGC)',
+      zone: 'Lekki / Eti-Osa',
+      read: true,
+      actionRequired: true,
+      actionLabel: 'Assign Crew',
+      actionType: 'dispatch',
+      source: 'Citizen Web Portal'
+    },
+    {
+      id: 'notif-8',
+      title: 'Paystack Automated Settlement Credited',
+      message: 'Batch settlement of ₦1,850,000 for Chevron Drive Commercial accounts credited successfully to Stanbic IBTC clearing.',
+      category: 'Billing & Invoices',
+      severity: 'success',
+      timestamp: '2026-11-28T22:15:00',
+      timeAgo: 'Yesterday',
+      targetEntity: 'Batch #PAY-9921',
+      zone: 'Lekki Phase 2',
+      read: true,
+      actionRequired: false,
+      actionLabel: 'Settlement Receipt',
+      actionType: 'view_invoice',
+      source: 'Paystack Gateway'
+    },
+    {
+      id: 'notif-9',
+      title: 'LAWMA Regulatory Audit Compliance Report Generated',
+      message: 'Q4 Municipal Solid Waste Manifest compliance report ready for regulatory submission to Alausa Environment Secretariat.',
+      category: 'System Alerts',
+      severity: 'info',
+      timestamp: '2026-11-28T18:00:00',
+      timeAgo: 'Yesterday',
+      targetEntity: 'LAWMA-ECB-Q4',
+      zone: 'All Lagos Zones',
+      read: true,
+      actionRequired: false,
+      actionLabel: 'Download Manifest',
+      actionType: 'resolve',
+      source: 'Compliance Daemon'
+    },
+    {
+      id: 'notif-10',
+      title: 'Route Deviation Detected on Truck ECB-TRK-09',
+      message: 'Vehicle departed designated geofence at Surulere Western Avenue without supervisor route manifest update.',
+      category: 'Fleet & Telemetry',
+      severity: 'critical',
+      timestamp: '2026-11-28T15:20:00',
+      timeAgo: 'Yesterday',
+      targetEntity: 'ECB-TRK-09 (KJA-712-AA)',
+      zone: 'Surulere',
+      read: true,
+      actionRequired: true,
+      actionLabel: 'Audit Route Trail',
+      actionType: 'telemetry',
+      source: 'GPS Geofencing'
+    }
+  ]);
+
+  notificationCategoryFilter = signal<string>('All');
+  notificationSeverityFilter = signal<string>('All');
+  notificationStatusFilter = signal<'All' | 'Unread' | 'Read'>('All');
+  notificationSearchQuery = signal<string>('');
+  selectedNotificationIds = signal<string[]>([]);
+  broadcastModalOpen = signal<boolean>(false);
+  selectedNotificationDetails = signal<AdminNotification | null>(null);
+
+  broadcastForm = {
+    title: '',
+    message: '',
+    targetAudience: 'All Residents & Commercial Accounts',
+    channel: 'In-App + SMS Dispatch',
+    severity: 'warning' as 'critical' | 'warning' | 'info' | 'success',
+    zone: 'All Lagos Zones'
+  };
+
+  filteredAdminNotifications = computed(() => {
+    let list = this.adminNotifications();
+    const cat = this.notificationCategoryFilter();
+    const sev = this.notificationSeverityFilter();
+    const status = this.notificationStatusFilter();
+    const query = this.notificationSearchQuery().trim().toLowerCase();
+
+    if (cat !== 'All') {
+      list = list.filter(n => n.category === cat);
+    }
+
+    if (sev !== 'All') {
+      list = list.filter(n => n.severity === sev);
+    }
+
+    if (status === 'Unread') {
+      list = list.filter(n => !n.read);
+    } else if (status === 'Read') {
+      list = list.filter(n => n.read);
+    }
+
+    if (query) {
+      list = list.filter(n =>
+        n.title.toLowerCase().includes(query) ||
+        n.message.toLowerCase().includes(query) ||
+        (n.targetEntity && n.targetEntity.toLowerCase().includes(query)) ||
+        (n.zone && n.zone.toLowerCase().includes(query)) ||
+        (n.source && n.source.toLowerCase().includes(query))
+      );
+    }
+
+    return list;
+  });
+
+  unreadNotificationsCount = computed(() => this.adminNotifications().filter(n => !n.read).length);
+  criticalNotificationsCount = computed(() => this.adminNotifications().filter(n => n.severity === 'critical' && !n.read).length);
+  totalBroadcastsCount = computed(() => this.adminNotifications().filter(n => n.category === 'Broadcasts & ESG').length);
+
+  recentNotifications = computed(() => this.adminNotifications().slice(0, 4));
+
+  categoryNotificationCounts = computed(() => {
+    const list = this.adminNotifications();
+    return {
+      all: list.length,
+      fleet: list.filter(n => n.category === 'Fleet & Telemetry').length,
+      requests: list.filter(n => n.category === 'Collection Requests').length,
+      billing: list.filter(n => n.category === 'Billing & Invoices').length,
+      broadcasts: list.filter(n => n.category === 'Broadcasts & ESG').length,
+      system: list.filter(n => n.category === 'System Alerts').length
+    };
+  });
+
+  notificationsPager = new TablePager(this.filteredAdminNotifications);
+
   openNewRouteModal(): void {
     this.newRouteModalOpen.set(true);
   }
@@ -3430,5 +3687,170 @@ export class AdminDashboardComponent {
 
   closeFilterModal(): void {
     this.filterModalOpen.set(false);
+  }
+
+  // ==========================================
+  // NOTIFICATION MANAGEMENT METHODS
+  // ==========================================
+
+  setNotificationCategoryFilter(cat: string): void {
+    this.notificationCategoryFilter.set(cat);
+    this.notificationsPager.reset();
+  }
+
+  setNotificationSeverityFilter(sev: string): void {
+    this.notificationSeverityFilter.set(sev);
+    this.notificationsPager.reset();
+  }
+
+  setNotificationStatusFilter(status: 'All' | 'Unread' | 'Read'): void {
+    this.notificationStatusFilter.set(status);
+    this.notificationsPager.reset();
+  }
+
+  toggleNotificationRead(id: string): void {
+    this.adminNotifications.update(prev =>
+      prev.map(n => n.id === id ? { ...n, read: !n.read } : n)
+    );
+  }
+
+  markAllNotificationsAsRead(): void {
+    this.adminNotifications.update(prev =>
+      prev.map(n => ({ ...n, read: true }))
+    );
+    this.triggerToast('All notifications marked as read.');
+  }
+
+  deleteNotification(id: string): void {
+    this.adminNotifications.update(prev => prev.filter(n => n.id !== id));
+    this.selectedNotificationIds.update(prev => prev.filter(item => item !== id));
+    this.triggerToast('Notification removed from alert feed.');
+  }
+
+  toggleSelectNotification(id: string): void {
+    this.selectedNotificationIds.update(prev => {
+      if (prev.includes(id)) {
+        return prev.filter(item => item !== id);
+      } else {
+        return [...prev, id];
+      }
+    });
+  }
+
+  isNotificationSelected(id: string): boolean {
+    return this.selectedNotificationIds().includes(id);
+  }
+
+  toggleSelectAllNotifications(): void {
+    const paged = this.notificationsPager.rows();
+    const currentSelected = this.selectedNotificationIds();
+    const allPagedSelected = paged.length > 0 && paged.every((item: AdminNotification) => currentSelected.includes(item.id));
+
+    if (allPagedSelected) {
+      const pagedIds = new Set(paged.map((p: AdminNotification) => p.id));
+      this.selectedNotificationIds.update(prev => prev.filter(id => !pagedIds.has(id)));
+    } else {
+      const combined = new Set([...currentSelected, ...paged.map((p: AdminNotification) => p.id)]);
+      this.selectedNotificationIds.set(Array.from(combined));
+    }
+  }
+
+  areAllNotificationsSelected(): boolean {
+    const paged = this.notificationsPager.rows();
+    if (paged.length === 0) return false;
+    const currentSelected = new Set(this.selectedNotificationIds());
+    return paged.every((item: AdminNotification) => currentSelected.has(item.id));
+  }
+
+  bulkMarkAsRead(): void {
+    const selected = new Set(this.selectedNotificationIds());
+    if (selected.size === 0) return;
+
+    this.adminNotifications.update(prev =>
+      prev.map(n => selected.has(n.id) ? { ...n, read: true } : n)
+    );
+    this.triggerToast(`Marked ${selected.size} notifications as read.`);
+    this.selectedNotificationIds.set([]);
+  }
+
+  bulkDeleteNotifications(): void {
+    const selected = new Set(this.selectedNotificationIds());
+    if (selected.size === 0) return;
+
+    this.adminNotifications.update(prev => prev.filter(n => !selected.has(n.id)));
+    this.triggerToast(`Deleted ${selected.size} notifications.`);
+    this.selectedNotificationIds.set([]);
+  }
+
+  openBroadcastModal(): void {
+    this.broadcastForm = {
+      title: '',
+      message: '',
+      targetAudience: 'All Residents & Commercial Accounts',
+      channel: 'In-App + SMS Dispatch',
+      severity: 'warning',
+      zone: 'All Lagos Zones'
+    };
+    this.broadcastModalOpen.set(true);
+  }
+
+  closeBroadcastModal(): void {
+    this.broadcastModalOpen.set(false);
+  }
+
+  submitBroadcast(): void {
+    if (!this.broadcastForm.title.trim() || !this.broadcastForm.message.trim()) {
+      this.triggerToast('Please provide both title and broadcast message.');
+      return;
+    }
+
+    const newBroadcast: AdminNotification = {
+      id: `broadcast-${Date.now()}`,
+      title: this.broadcastForm.title.trim(),
+      message: this.broadcastForm.message.trim(),
+      category: 'Broadcasts & ESG',
+      severity: this.broadcastForm.severity,
+      timestamp: new Date().toISOString(),
+      timeAgo: 'Just now',
+      targetEntity: this.broadcastForm.targetAudience,
+      zone: this.broadcastForm.zone,
+      read: false,
+      pinned: true,
+      actionRequired: false,
+      actionLabel: 'Broadcast Active',
+      actionType: 'resolve',
+      source: `Admin Dispatch (${this.broadcastForm.channel})`
+    };
+
+    this.adminNotifications.update(prev => [newBroadcast, ...prev]);
+    this.closeBroadcastModal();
+    this.triggerToast(`Announcement broadcasted to ${this.broadcastForm.targetAudience}.`);
+  }
+
+  viewNotificationDetails(n: AdminNotification): void {
+    this.selectedNotificationDetails.set(n);
+    if (!n.read) {
+      this.toggleNotificationRead(n.id);
+    }
+  }
+
+  closeNotificationDetails(): void {
+    this.selectedNotificationDetails.set(null);
+  }
+
+  handleNotificationAction(n: AdminNotification): void {
+    if (n.actionType === 'dispatch') {
+      this.setSidebarItem('Fleet Management');
+      this.triggerToast(`Routing to Fleet Management for: ${n.targetEntity || n.title}`);
+    } else if (n.actionType === 'view_invoice') {
+      this.setSidebarItem('Payments & Billing');
+      this.triggerToast(`Opening Invoices ledger for: ${n.targetEntity || n.title}`);
+    } else if (n.actionType === 'telemetry') {
+      this.setSidebarItem('Fleet Management');
+      this.triggerToast(`Inspecting telemetry sensors for ${n.targetEntity}`);
+    } else {
+      this.toggleNotificationRead(n.id);
+      this.triggerToast(`Alert acknowledged: ${n.title}`);
+    }
   }
 }
