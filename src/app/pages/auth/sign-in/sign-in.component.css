@@ -65,9 +65,9 @@
 }
 
 .brand-title {
-  max-width: 420px;
+  max-width: 440px;
   margin: 0 auto 14px;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(26px, 2.8vw, 37px);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.045em;
@@ -461,7 +461,11 @@
   }
 
   .brand-photo {
-    height: 160px;
+    display: none;
+  }
+
+  .brand-copy {
+    margin: 20px auto 8px;
   }
 }
 
