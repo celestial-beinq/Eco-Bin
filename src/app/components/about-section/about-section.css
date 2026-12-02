@@ -42,7 +42,7 @@
 .about-text {
   font-size: 16px;
   line-height: 1.5;
-  color: #c9d5ce;
+  color: #000;
   text-wrap: pretty;
 }
 
@@ -73,6 +73,13 @@
   border-radius: 50%;
   background-color: #022515;
   color: #fff;
+}
+
+.rader-curve{
+  background: white;
+  padding: 30px;
+  color: #000;
+  border-radius: 20px;
 }
 
 .about-btn-arrow svg {
