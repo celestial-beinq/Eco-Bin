@@ -90,9 +90,10 @@
 }
 
 .service-box-link {
-  display: flex;
-  justify-content: space-between;
+  display: inline-flex;
+  align-self: flex-start;
   align-items: center;
+  gap: 10px;
   margin-top: auto;
   font-size: 14px;
   font-weight: 600;
@@ -106,8 +107,26 @@
 }
 
 .link-arrow {
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #a3f234;
+  color: #13220e;
   transition: transform 0.2s ease;
+}
+
+.link-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The featured card is lime, so its arrow needs a dark background */
+.service-box-card.is-featured .link-arrow {
+  background-color: #022515;
+  color: #ffffff;
 }
 
 .service-box-link:hover .link-arrow {
