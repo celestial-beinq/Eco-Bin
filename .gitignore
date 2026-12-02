@@ -44,6 +44,9 @@ __screenshots__/
 .env.*
 !.env.example
 
+# Local accounts (development only)
+/.data/
+
 # System files
 .DS_Store
 Thumbs.db

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../shared/auth';
 
@@ -19,7 +19,11 @@ export class SignInComponent {
   rememberMe = signal<boolean>(true);
   isSubmitting = signal<boolean>(false);
   submitSuccess = signal<boolean>(false);
-  errorMessage = signal<string>('');
+  errorMessage = signal<string>(
+    inject(ActivatedRoute).snapshot.queryParamMap.has('unavailable')
+      ? 'The dashboard could not be loaded. Please sign in again.'
+      : ''
+  );
 
   formData = {
     identifier: '',
@@ -55,17 +59,20 @@ export class SignInComponent {
     );
     this.isSubmitting.set(false);
 
-    if (result !== 'ok') {
+    if (typeof result === 'string') {
       this.errorMessage.set(
         result === 'invalid'
-          ? 'That email and password don’t match. Check them and try again.'
-          : 'Sign-in is unavailable right now. Please try again later.'
+          ? 'Those sign-in details don’t match. Check them and try again.'
+          : result === 'limited'
+            ? 'Too many attempts. Please wait 15 minutes and try again.'
+            : 'Sign-in is unavailable right now. Please try again later.'
       );
       return;
     }
 
     this.submitSuccess.set(true);
-    // Show the success message briefly, then go to the admin dashboard
-    setTimeout(() => this.router.navigate(['/admin']), 800);
+    // Show the success message briefly, then go to the right page
+    const page = result.role === 'admin' ? '/admin' : '/account';
+    setTimeout(() => this.router.navigate([page]), 800);
   }
 }

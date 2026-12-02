@@ -1,7 +1,8 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { TitleCasePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../../shared/auth';
 
 export type UserRole = 'resident' | 'business';
 
@@ -14,6 +15,8 @@ export type UserRole = 'resident' | 'business';
   styleUrls: ['../sign-in/sign-in.component.css', './sign-up.component.css']
 })
 export class SignUpComponent {
+  private readonly auth = inject(AuthService);
+
   readonly steps = [
     { title: 'Create your account', hint: 'Choose your account type and add your details.' },
     { title: 'Almost done', hint: 'Add your location and choose a password.' }
@@ -104,7 +107,7 @@ export class SignUpComponent {
     this.goTo(this.step() - 1);
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     const error = this.validateStep();
     this.errorMessage.set(error);
     if (error) {
@@ -118,11 +121,21 @@ export class SignUpComponent {
 
     this.isSubmitting.set(true);
 
-    // Simulate account creation
-    setTimeout(() => {
-      this.isSubmitting.set(false);
+    const { confirmPassword: _confirmPassword, ...account } = this.formData;
+    const result = await this.auth.signUp({ ...account, role: this.selectedRole() });
+    this.isSubmitting.set(false);
+
+    if (result === 'ok') {
       this.submitSuccess.set(true);
-    }, 1400);
+      return;
+    }
+    const messages = {
+      invalid: 'Some details are not valid. Go back and check them, then try again.',
+      taken: 'An account with that email or phone number already exists. Sign in instead.',
+      limited: 'Too many accounts were created from this connection. Please try again in an hour.',
+      unavailable: 'Account creation is unavailable right now. Please try again later.'
+    };
+    this.errorMessage.set(messages[result]);
   }
 
   private goTo(step: number): void {
@@ -143,9 +156,9 @@ export class SignUpComponent {
         return isBusiness ? 'Please enter the contact person’s full name.' : 'Please enter your full name.';
       }
       if (!data.email.trim() || !data.email.includes('@')) return 'Please enter a valid email address.';
-      if (!data.phone.trim()) return 'Please provide a contact phone number.';
+      if (data.phone.length !== 11) return 'Please enter an 11-digit phone number.';
     } else {
-      if (data.password.length < 6) return 'Password must be at least 6 characters long.';
+      if (data.password.length < 8) return 'Password must be at least 8 characters long.';
       if (data.password !== data.confirmPassword) return 'Passwords do not match. Please verify and try again.';
       if (!this.agreeTerms()) {
         return 'You must accept the terms of service and LGA privacy guidelines to proceed.';

@@ -8,6 +8,11 @@ export const serverRoutes: ServerRoute[] = [
     headers: { 'Cache-Control': 'private, no-store' }
   },
   {
+    path: 'account',
+    renderMode: RenderMode.Server,
+    headers: { 'Cache-Control': 'private, no-store' }
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender
   }
