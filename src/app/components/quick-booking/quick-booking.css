@@ -1,7 +1,7 @@
 /* Sits between a dark hero or page header and the next section */
 :host {
   display: flow-root;
-  background-color: #e8f2ea;
+  background-color: #fff;
 }
 
 .quick-booking-section {
