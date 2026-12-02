@@ -53,7 +53,45 @@
   background-color: #f5f7f6;
 }
 
+/* Vertical progress line: one segment per item, filled from the top down */
+.solutions-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  width: 4px;
+  border-radius: 4px;
+  background-color: #d9e1dc;
+  overflow: hidden;
+}
+
+.solutions-progress span {
+  background-color: #2b7d55;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.solutions-progress .is-done {
+  transform: scaleY(1);
+}
+
+.solutions-progress.is-running .is-current {
+  animation: solution-progress 4s linear forwards;
+}
+
+.solutions-progress.is-paused .is-current {
+  animation-play-state: paused;
+}
+
+@keyframes solution-progress {
+  to {
+    transform: scaleY(1);
+  }
+}
+
 .solutions-list {
+  position: relative;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -209,6 +247,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* No automatic rotation: the line only marks the selected item */
+  .solutions-progress.is-running .is-current {
+    animation: none;
+    transform: scaleY(1);
+  }
+
   .solution {
     transition: none;
   }

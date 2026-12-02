@@ -23,13 +23,28 @@
       (focusout)="focused.set(false)"
     >
       <div class="solutions-list">
+        <div
+          class="solutions-progress"
+          [class.is-running]="running()"
+          [class.is-paused]="hovered() || focused()"
+          aria-hidden="true"
+        >
+          @for (item of solutions; track item.title; let i = $index) {
+            <span
+              [class.is-done]="i < selected()"
+              [class.is-current]="i === selected()"
+              (animationend)="next()"
+            ></span>
+          }
+        </div>
+
         @for (item of solutions; track item.title; let i = $index) {
           <button
             type="button"
             class="solution"
             [class.is-active]="i === selected()"
             [attr.aria-pressed]="i === selected()"
-            (click)="select(i)"
+            (click)="selected.set(i)"
           >
             <span class="solution-number" aria-hidden="true">0{{ i + 1 }}</span>
             <span class="solution-text">

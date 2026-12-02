@@ -1,6 +1,4 @@
-import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
-
-const ROTATE_MS = 4000;
+import { Component, afterNextRender, computed, signal } from '@angular/core';
 
 @Component({
   selector: 'app-solutions-section',
@@ -50,31 +48,14 @@ export class SolutionsSection {
   protected readonly hovered = signal(false);
   protected readonly focused = signal(false);
 
-  private timer?: ReturnType<typeof setInterval>;
+  // The progress line's CSS animation sets the pace, so it starts only once the page is interactive
+  protected readonly running = signal(false);
 
   constructor() {
-    // Browser only, and never for visitors who prefer reduced motion
-    afterNextRender(() => {
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        this.startTimer();
-      }
-    });
-    inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+    afterNextRender(() => this.running.set(true));
   }
 
-  protected select(index: number): void {
-    this.selected.set(index);
-    if (this.timer) {
-      this.startTimer();
-    }
-  }
-
-  private startTimer(): void {
-    clearInterval(this.timer);
-    this.timer = setInterval(() => {
-      if (!this.hovered() && !this.focused()) {
-        this.selected.update((i) => (i + 1) % this.solutions.length);
-      }
-    }, ROTATE_MS);
+  protected next(): void {
+    this.selected.update((i) => (i + 1) % this.solutions.length);
   }
 }
