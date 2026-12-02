@@ -28,6 +28,11 @@ export class SignInComponent {
     this.showPassword.update(v => !v);
   }
 
+  // No social provider is connected yet, so say so instead of failing silently
+  socialSignIn(provider: string): void {
+    this.errorMessage.set(`${provider} sign-in isn't available yet. Use your email or phone number instead.`);
+  }
+
   onSubmit(): void {
     this.errorMessage.set('');
     if (!this.formData.identifier.trim()) {
