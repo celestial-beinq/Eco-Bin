@@ -94,10 +94,7 @@
   letter-spacing: -0.02em;
   text-align: center;
   white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(to bottom, #26370d, var(--primary));
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: #ffffff;
 }
 
 .footer-base {
