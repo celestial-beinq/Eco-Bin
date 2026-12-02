@@ -18,15 +18,15 @@ export class SolutionsSection {
     {
       title: 'Scheduled Collection',
       desc: 'Homes and businesses book the collection they need.',
-      image: '/images/about-truck.jpg',
+      image: '/images/pickup.png',
       alt: 'Collection worker riding on a green waste truck',
-      stat: '5k+',
+      stat: '3k+',
       statLabel: 'Pickups completed',
     },
     {
       title: 'Recycling and Recovery',
       desc: 'Sorted materials go to recycling instead of disposal.',
-      image: '/images/about-recycling.jpg',
+      image: '/images/recycle.png',
       alt: 'Plastic bottle going into a recycling bin beside a green shrub',
       stat: '100%',
       statLabel: 'Responsible disposal',
@@ -34,9 +34,9 @@ export class SolutionsSection {
     {
       title: 'Collection Tracking',
       desc: 'Follow each collection and see service updates.',
-      image: '/images/about-truck.jpg',
+      image: '/images/collection.png',
       alt: 'Collection worker riding on a green waste truck',
-      stat: '10+',
+      stat: '2+',
       statLabel: 'Years of service',
     },
   ];

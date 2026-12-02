@@ -31,9 +31,9 @@ import { UserStories } from '../../components/user-stories/user-stories';
     <app-solutions-section />
     <app-services-section />
     <app-how-it-works-section />
-    <app-request-guide />
     <app-user-stories />
     <app-contact-options />
+     <app-request-guide />
     <app-faqs-section />
   `,
 })
