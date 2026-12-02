@@ -1,4 +1,9 @@
 import { Routes } from '@angular/router';
+import { AboutComponent } from './pages/about/about.component';
+import { ServicesComponent } from './pages/services/services.component';
+import { RecyclingComponent } from './pages/recycling/recycling.component';
+import { HowItWorksComponent } from './pages/how-it-works/how-it-works.component';
+import { ContactComponent } from './pages/contact/contact.component';
 import { HomeComponent } from './pages/home/home.component';
 import { SignInComponent } from './pages/auth/sign-in/sign-in.component';
 import { SignUpComponent } from './pages/auth/sign-up/sign-up.component';
@@ -8,27 +13,27 @@ export const routes: Routes = [
   { path: '', component: HomeComponent, title: 'EcoBin | Waste Management & Recycling' },
   {
     path: 'about',
-    loadComponent: () => import('./pages/about/about.component').then((m) => m.AboutComponent),
+    component: AboutComponent,
     title: 'About | EcoBin',
   },
   {
     path: 'services',
-    loadComponent: () => import('./pages/services/services.component').then((m) => m.ServicesComponent),
+    component: ServicesComponent,
     title: 'Services | EcoBin',
   },
   {
     path: 'recycling',
-    loadComponent: () => import('./pages/recycling/recycling.component').then((m) => m.RecyclingComponent),
+    component: RecyclingComponent,
     title: 'Recycling | EcoBin',
   },
   {
     path: 'how-it-works',
-    loadComponent: () => import('./pages/how-it-works/how-it-works.component').then((m) => m.HowItWorksComponent),
+    component: HowItWorksComponent,
     title: 'How It Works | EcoBin',
   },
   {
     path: 'contact',
-    loadComponent: () => import('./pages/contact/contact.component').then((m) => m.ContactComponent),
+    component: ContactComponent,
     title: 'Contact | EcoBin',
   },
   { path: 'sign-in', component: SignInComponent, title: 'Sign In | EcoBin LGA Waste Network' },

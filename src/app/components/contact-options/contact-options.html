@@ -1,0 +1,14 @@
+<section class="options" aria-labelledby="options-title">
+  <div class="container">
+    <h2 class="options-title" id="options-title">What Do You Need Help With?</h2>
+    <div class="options-grid">
+      @for (option of options; track option.title) {
+        <article class="option">
+          <h3>{{ option.title }}</h3>
+          <p>{{ option.desc }}</p>
+          <a [routerLink]="option.link">{{ option.action }}</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

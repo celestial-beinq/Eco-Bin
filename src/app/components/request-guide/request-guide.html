@@ -1,0 +1,17 @@
+<section class="guide" aria-labelledby="guide-title">
+  <div class="container guide-grid">
+    <div>
+      <h2 class="guide-title" id="guide-title">Have These Ready Before You Request</h2>
+      <p class="guide-intro">The booking form asks for four things. Having them ready makes your request quick to complete.</p>
+      <a routerLink="/contact" class="guide-btn">Request a Pickup</a>
+    </div>
+    <ul class="guide-list">
+      @for (item of items; track item.title) {
+        <li>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.desc }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

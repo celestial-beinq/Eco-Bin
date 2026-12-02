@@ -1,0 +1,76 @@
+.guide {
+  padding: 88px 0;
+  background-color: #022515;
+  color: #ffffff;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px 72px;
+}
+
+.guide-title {
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.guide-intro {
+  max-width: 420px;
+  margin: 18px 0 28px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #d3e2d9;
+}
+
+.guide-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background-color: #b4f51f;
+  color: #14301f;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.guide-btn:hover {
+  background-color: #c5fa4d;
+}
+
+.guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-list li {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.guide-list h3 {
+  margin-bottom: 4px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.guide-list p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #d3e2d9;
+}
+
+@media (max-width: 860px) {
+  .guide {
+    padding: 56px 0;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
