@@ -8,10 +8,13 @@
   flex: 1 0 auto;
 }
 
-/* Standalone full-screen pages: Hide marketing navbar */
+/* Standalone full-screen pages: Hide marketing navbar and footer */
 :host:has(app-admin-dashboard) app-navbar,
 :host:has(app-sign-in) app-navbar,
-:host:has(app-sign-up) app-navbar {
+:host:has(app-sign-up) app-navbar,
+:host:has(app-admin-dashboard) app-footer,
+:host:has(app-sign-in) app-footer,
+:host:has(app-sign-up) app-footer {
   display: none !important;
 }
 

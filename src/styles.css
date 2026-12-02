@@ -45,16 +45,20 @@
   padding: 0;
 }
 
-html,
-body {
+/* The window must be the scroller: Angular anchor links call window.scrollTo */
+html {
   height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100%;
   font-family: var(--font-family);
   background-color: var(--dark-bg);
   color: var(--text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 a {

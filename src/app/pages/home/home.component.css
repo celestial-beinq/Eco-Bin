@@ -86,8 +86,6 @@ app-quick-booking {
 .about-section {
   padding: 32px 24px 56px;
   background-color: #e8f2ea;
-  /* Anchor links stop below the fixed navbar */
-  scroll-margin-top: 72px;
 }
 
 .about-panel {
