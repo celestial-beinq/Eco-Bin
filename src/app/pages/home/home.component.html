@@ -5,90 +5,61 @@
   <!-- Quick Booking / Pickup Request Bar -->
   <app-quick-booking></app-quick-booking>
 
-  <!-- SECTION 1: About Cleanbin (Image 1) -->
-  <section class="about-cleanbin-section" id="about">
-    <div class="container">
-      
-      <!-- Top Header Row -->
-      <div class="row align-items-start g-3 mb-4 about-header-row">
-        <div class="col-auto">
-          <div class="badge-pill-light">
-            <span>About Eco Bin</span>
-          </div>
+  <!-- SECTION 1: About -->
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="about-panel">
+      <div class="about-intro">
+        <div>
+          <span class="about-badge">About Eco Bin</span>
+          <h2 class="about-title" id="about-title">Waste Management in One Coordinated System.</h2>
         </div>
-        <div class="col">
-          <div class="about-header-text">
-            <p class="about-intro-paragraph mb-3">
-              <strong class="about-bold-intro">We are bringing waste management activities into one coordinated digital system.</strong>
-              <span class="about-muted-text"> Residents can report waste problems, businesses can arrange collections, operators can manage assigned jobs, and administrators can monitor activities across the entire LGA.</span>
-            </p>
-            <p class="about-sub-paragraph mb-0">
-              With location-based reporting, collection tracking and operational monitoring, we aim to make waste management more organised, transparent and responsive.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Visual & Content Grid -->
-      <div class="row g-4 align-items-stretch about-content-grid">
-        <!-- Left Column: Recycling & Waste Collection Image -->
-        <div class="col-12 col-lg-6">
-          <div class="about-image-wrapper h-100">
-            <img
-              src="/images/about-recycling.jpg"
-              alt="Person disposing a plastic bottle into a blue recycling bin"
-              class="about-truck-image w-100 h-100"
-            />
-          </div>
-        </div>
-
-        <!-- Right Column: Vision, Mission & Button -->
-        <div class="col-12 col-lg-6">
-          <div class="about-cards-wrapper d-flex flex-column justify-content-between h-100">
-            <div class="about-card mb-3">
-              <h3 class="card-heading">Our Vision</h3>
-              <p class="card-paragraph">
-                To create cleaner, healthier and more sustainable communities across Lagos by transforming how waste is managed, collected and recovered. We envision an environment where every neighbourhood is properly maintained, waste is treated as a resource, and responsible waste management creates lasting economic and environmental value.
-              </p>
-            </div>
-
-            <div class="about-card mb-3">
-              <h3 class="card-heading">Our Mission</h3>
-              <p class="card-paragraph">
-                To deliver reliable, organised waste management across our LGA by connecting residents, businesses, collection operators, and recyclers into an efficient network—improving collection, promoting responsible disposal, and unlocking local economic opportunities through recycling.
-              </p>
-            </div>
-
-            <div class="about-btn-wrap mt-auto">
-              <a routerLink="/" fragment="services" class="btn-learn-more-lime">
-                <span>Learn More</span>
-                <span class="btn-arrow-circle">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </span>
-              </a>
-            </div>
-          </div>
+        <div>
+          <p class="about-text">
+            We are bringing waste management activities into one coordinated digital system. Residents can report waste problems, businesses can arrange collections, operators can manage assigned jobs, and administrators can monitor activities across the entire LGA. With location-based reporting, collection tracking and operational monitoring, we aim to make waste management more organised, transparent and responsive.
+          </p>
+          <a routerLink="/" fragment="services" class="about-btn">
+            <span>Learn More</span>
+            <span class="about-btn-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
 
-      <!-- Bottom Stats Row -->
-      <div class="row g-3 g-md-4 about-stats-grid mt-4 pt-4">
-        @for (stat of stats; track stat.number) {
-          <div class="col-6 col-lg-3">
-            <div class="about-stat-item d-flex align-items-center">
-              <div class="stat-number-val me-3">{{ stat.number }}</div>
-              <div class="stat-label-wrap">
-                <span>{{ stat.labelTop }}</span>
-                <span>{{ stat.labelBottom }}</span>
-              </div>
+      <div class="about-media">
+        <img
+          src="/images/hero-bg-2.JPG"
+          alt="Person disposing a plastic bottle into a blue recycling bin"
+          class="about-photo"
+          loading="lazy"
+        />
+        <div class="about-stats">
+          @for (stat of stats; track stat.number) {
+            <div class="about-stat">
+              <span class="about-stat-number">{{ stat.number }}</span>
+              <span class="about-stat-label">{{ stat.labelTop }} {{ stat.labelBottom }}</span>
             </div>
-          </div>
-        }
+          }
+        </div>
       </div>
 
+      <div class="about-statements">
+        <div>
+          <h3 class="about-subtitle">Our Vision</h3>
+          <p class="about-text">
+            To create cleaner, healthier and more sustainable communities across Lagos by transforming how waste is managed, collected and recovered. We envision an environment where every neighbourhood is properly maintained, waste is treated as a resource, and responsible waste management creates lasting economic and environmental value.
+          </p>
+        </div>
+        <div>
+          <h3 class="about-subtitle">Our Mission</h3>
+          <p class="about-text">
+            To deliver reliable, organised waste management across our LGA by connecting residents, businesses, collection operators, and recyclers into an efficient network—improving collection, promoting responsible disposal, and unlocking local economic opportunities through recycling.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -28,144 +28,6 @@
   letter-spacing: -0.01em;
 }
 
-/* ========================================================
-   SECTION 1: About Cleanbin (Image 1)
-   ======================================================== */
-.about-cleanbin-section {
-  background-color: #ffffff;
-  color: #000;
-  padding: 42px 0 32px;
-}
-
-.about-header-row {
-  margin-bottom: 24px;
-}
-
-/* Circular About Eco Bin badge matching reference */
-.badge-about-circle {
-  width: 72px;
-  height: 72px;
-  min-width: 72px;
-  min-height: 72px;
-  border-radius: 50%;
-  aspect-ratio: 1 / 1;
-  background-color: #ddf5b0;
-  color: #1e3a12;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  text-align: center;
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  margin-top: 3px;
-  transition: transform 0.2s ease;
-  user-select: none;
-}
-
-.badge-about-circle:hover {
-  transform: scale(1.04);
-}
-
-.badge-about-circle span {
-  display: block;
-}
-
-.about-header-text {
-  flex: 1;
-}
-
-.about-intro-paragraph {
-  font-size: clamp(17px, 1.7vw, 20.5px);
-  line-height: 1.62;
-  margin: 0 0 16px;
-  letter-spacing: -0.01em;
-}
-
-.about-bold-intro {
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.about-muted-text {
-  font-weight: 400;
-  color: #556577;
-}
-
-.about-sub-paragraph {
-  font-size: clamp(16px, 1.55vw, 19.5px);
-  line-height: 1.62;
-  font-weight: 400;
-  color: #556577;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-.about-content-grid {
-  /* Handled by Bootstrap .row and .col */
-}
-
-.about-image-wrapper {
-  position: relative;
-  width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
-}
-
-.about-truck-image {
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
-  object-fit: cover;
-  display: block;
-}
-
-.about-cards-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.about-card {
-  background: #ffffff;
-  border: 1px solid #e8eaed;
-  border-radius: 14px;
-  padding: 16px 20px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.about-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-}
-
-.card-heading {
-  font-size: 17.5px;
-  font-weight: 700;
-  color: #000;
-  margin-bottom: 7px;
-  letter-spacing: -0.01em;
-}
-
-.card-paragraph {
-  font-size: 15px;
-  line-height: 1.72;
-  /* text-align: justify; */
-  color: #526274;
-}
-
-.card-paragraph+.card-paragraph {
-  margin-top: 8px;
-}
-
-.about-btn-wrap {
-  margin-top: 4px;
-}
-
 .btn-learn-more-lime {
   display: inline-flex;
   align-items: center;
@@ -212,32 +74,179 @@
   stroke: #ffffff;
 }
 
-/* Bottom Stats Row */
-.about-stats-grid {
-  border-top: 1px solid #f1f5f9;
+/* ========================================================
+   SECTION 1: About
+   ======================================================== */
+/* The booking bar sits between the hero and About, so it shares their background */
+app-quick-booking {
+  display: block;
+  background-color: #e8f2ea;
 }
 
-.about-stat-item {
-  display: flex;
+.about-section {
+  padding: 32px 24px 56px;
+  background-color: #e8f2ea;
+  /* Anchor links stop below the fixed navbar */
+  scroll-margin-top: 72px;
+}
+
+.about-panel {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 88px);
+  border-radius: 36px;
+  background-color: #1c372b;
+  color: #ffffff;
+}
+
+.about-intro,
+.about-statements {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px clamp(32px, 6vw, 88px);
+}
+
+.about-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 14px 2px 14px 2px;
+  background-color: #cfe88a;
+  color: #14161c;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.about-title {
+  margin: 18px 0 0;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.about-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #c9d5ce;
+  text-wrap: pretty;
+}
+
+.about-btn {
+  display: inline-flex;
   align-items: center;
   gap: 14px;
+  margin-top: 20px;
+  padding: 5px 5px 5px 20px;
+  border-radius: 9999px;
+  background-color: #2b7d55;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
 }
 
-.stat-number-val {
-  font-size: clamp(34px, 3.8vw, 44px);
-  font-weight: 800;
-  color: #000;
-  letter-spacing: -0.03em;
-  line-height: 1;
+.about-btn:hover {
+  background-color: #236846;
 }
 
-.stat-label-wrap {
+.about-btn-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #b4f51f;
+  color: #14301f;
+}
+
+.about-btn-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.about-media {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 24px;
+  margin: 48px 0;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.about-stats {
+  display: grid;
+  gap: 9px;
+  padding: 9px;
+  border-radius: 20px;
+  background-color: #a5e54b;
+}
+
+.about-stat {
   display: flex;
   flex-direction: column;
-  font-size: 13.5px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.about-stat-number {
+  font-size: 34px;
   font-weight: 500;
-  color: #6b7280;
-  line-height: 1.25;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #14161c;
+}
+
+.about-stat-label {
+  font-size: 14px;
+  line-height: 1.3;
+  color: #4d5852;
+}
+
+.about-subtitle {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 860px) {
+  .about-section {
+    padding: 24px 12px 40px;
+  }
+
+  .about-panel {
+    border-radius: 24px;
+  }
+
+  .about-intro,
+  .about-statements,
+  .about-media {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    height: 260px;
+    min-height: 0;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /* ========================================================
@@ -650,16 +659,6 @@
     max-width: 600px;
   }
 
-  .about-content-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .about-truck-image {
-    min-height: 280px;
-    max-height: 380px;
-  }
-
   .services-six-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -673,7 +672,6 @@
 
 @media (max-width: 768px) {
 
-  .about-cleanbin-section,
   .how-it-works-section,
   .services-property-section,
   .hauling-property-section {
@@ -688,33 +686,14 @@
     grid-column: span 1;
   }
 
-  .about-header-row {
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-
   .services-six-grid {
     grid-template-columns: 1fr;
     max-width: 440px;
     margin: 0 auto;
   }
-
-  .about-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-top: 40px;
-    padding-top: 32px;
-  }
 }
 
 @media (max-width: 480px) {
-  .about-stats-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
   .service-box-card {
     padding: 24px 20px;
     min-height: auto;
