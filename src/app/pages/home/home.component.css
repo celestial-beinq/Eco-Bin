@@ -724,9 +724,14 @@ app-quick-booking {
   }
 
   .hauling-three-grid > * {
+    display: flex;
     flex: 0 0 84%;
     max-width: 340px;
     scroll-snap-align: start;
+  }
+
+  .hauling-three-grid .hauling-card-item {
+    width: 100%;
   }
 }
 
