@@ -2,11 +2,9 @@ import { Component } from '@angular/core';
 import { AboutSection } from '../../components/about-section/about-section';
 import { ContactOptions } from '../../components/contact-options/contact-options';
 import { FaqsSection } from '../../components/faqs-section/faqs-section';
-import { HaulingSection } from '../../components/hauling-section/hauling-section';
 import { HeroSection } from '../../components/hero-section/hero-section';
 import { HowItWorksSection } from '../../components/how-it-works-section/how-it-works-section';
 import { QuickBookingComponent } from '../../components/quick-booking/quick-booking';
-import { RecyclingSection } from '../../components/recycling-section/recycling-section';
 import { RequestGuide } from '../../components/request-guide/request-guide';
 import { ServicesSection } from '../../components/services-section/services-section';
 import { SolutionsSection } from '../../components/solutions-section/solutions-section';
@@ -22,8 +20,6 @@ import { UserStories } from '../../components/user-stories/user-stories';
     ServicesSection,
     HowItWorksSection,
     RequestGuide,
-    HaulingSection,
-    RecyclingSection,
     UserStories,
     ContactOptions,
     FaqsSection,
@@ -36,8 +32,6 @@ import { UserStories } from '../../components/user-stories/user-stories';
     <app-services-section />
     <app-how-it-works-section />
     <app-request-guide />
-    <app-hauling-section />
-    <app-recycling-section />
     <app-user-stories />
     <app-contact-options />
     <app-faqs-section />
