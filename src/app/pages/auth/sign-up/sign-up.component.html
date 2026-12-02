@@ -119,21 +119,15 @@
               </div>
             </div>
             }
-            <div class="field-row">
-              <div>
             <label for="fullName" class="form-label">{{ selectedRole() === 'business' ? 'Contact person name' : 'Full name' }}</label>
             <div class="input-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
               <input id="fullName" name="fullName" type="text" placeholder="e.g. Babatunde Adeyemi" [(ngModel)]="formData.fullName" autocomplete="name" />
             </div>
-              </div>
-              <div>
             <label for="phone" class="form-label">Phone number</label>
             <div class="input-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>
               <input id="phone" name="phone" type="tel" placeholder="e.g. 0802 345 6789" [(ngModel)]="formData.phone" autocomplete="tel" />
-            </div>
-              </div>
             </div>
             <label for="email" class="form-label">Email address</label>
             <div class="input-box">
