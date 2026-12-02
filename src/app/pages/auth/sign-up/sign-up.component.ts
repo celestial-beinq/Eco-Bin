@@ -15,9 +15,8 @@ export type UserRole = 'resident' | 'business';
 })
 export class SignUpComponent {
   readonly steps = [
-    { title: 'Create your account', hint: 'Choose your account type and tell us your name.' },
-    { title: 'How can we reach you?', hint: 'Add your contact details and location.' },
-    { title: 'Secure your account', hint: 'Choose a password to finish.' }
+    { title: 'Create your account', hint: 'Choose your account type and add your details.' },
+    { title: 'Almost done', hint: 'Add your location and choose a password.' }
   ];
 
   step = signal(0);
@@ -134,7 +133,6 @@ export class SignUpComponent {
       if (!data.fullName.trim()) {
         return isBusiness ? 'Please enter the contact person’s full name.' : 'Please enter your full name.';
       }
-    } else if (this.step() === 1) {
       if (!data.email.trim() || !data.email.includes('@')) return 'Please enter a valid email address.';
       if (!data.phone.trim()) return 'Please provide a contact phone number.';
     } else {
