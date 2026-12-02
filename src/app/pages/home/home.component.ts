@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { AboutSection } from '../../components/about-section/about-section';
 import { ContactOptions } from '../../components/contact-options/contact-options';
-import { CtaBanner } from '../../components/cta-banner/cta-banner';
 import { FaqsSection } from '../../components/faqs-section/faqs-section';
 import { HaulingSection } from '../../components/hauling-section/hauling-section';
 import { HeroSection } from '../../components/hero-section/hero-section';
@@ -28,7 +27,6 @@ import { UserStories } from '../../components/user-stories/user-stories';
     UserStories,
     ContactOptions,
     FaqsSection,
-    CtaBanner,
   ],
   template: `
     <app-hero-section />
@@ -43,7 +41,6 @@ import { UserStories } from '../../components/user-stories/user-stories';
     <app-user-stories />
     <app-contact-options />
     <app-faqs-section />
-    <app-cta-banner />
   `,
 })
 export class HomeComponent {}
