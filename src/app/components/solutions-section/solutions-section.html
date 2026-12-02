@@ -1,0 +1,46 @@
+<section class="solutions" aria-labelledby="solutions-title">
+  <div class="container">
+    <div class="solutions-header">
+      <div>
+        <span class="solutions-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"></path>
+          </svg>
+          Our Solutions
+        </span>
+        <h2 class="solutions-title" id="solutions-title">Waste Solutions for Every Need</h2>
+      </div>
+      <p class="solutions-intro">
+        Whether you're managing waste at home or running a business, our platform connects reporting, collection, recycling and tracking in one place.
+      </p>
+    </div>
+
+    <div class="solutions-panel">
+      <div class="solutions-list">
+        @for (item of solutions; track item.title; let i = $index) {
+          <button
+            type="button"
+            class="solution"
+            [class.is-active]="i === selected()"
+            [attr.aria-pressed]="i === selected()"
+            (click)="selected.set(i)"
+          >
+            <span class="solution-number" aria-hidden="true">0{{ i + 1 }}</span>
+            <span class="solution-text">
+              <span class="solution-name">{{ item.title }}</span>
+              <span class="solution-desc">{{ item.desc }}</span>
+            </span>
+          </button>
+        }
+      </div>
+
+      <div class="solutions-visual">
+        <img [src]="current().image" [alt]="current().alt" loading="lazy" />
+        <div class="solutions-stat" aria-live="polite">
+          <span class="solutions-stat-number">{{ current().stat }}</span>
+          <span class="solutions-stat-label">{{ current().statLabel }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -8,6 +8,15 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './navbar.css',
 })
 export class Navbar {
+  protected readonly links = [
+    { path: '/', label: 'Home' },
+    { path: '/about', label: 'About' },
+    { path: '/services', label: 'Services' },
+    { path: '/recycling', label: 'Recycling' },
+    { path: '/how-it-works', label: 'How It Works' },
+    { path: '/contact', label: 'Contact' },
+  ];
+
   protected readonly mobileMenuOpen = signal(false);
   protected readonly auth = {
     isAuthenticated: () => false

@@ -1,0 +1,74 @@
+<section class="stories" aria-labelledby="stories-title">
+  <div class="stories-panel">
+    <div class="stories-header">
+      <div>
+        <span class="stories-badge">User Stories</span>
+        <h2 class="stories-title" id="stories-title">Built for Everyone Who Keeps Communities Clean</h2>
+      </div>
+      <p class="stories-intro">
+        See how residents, businesses, operators and recyclers use our platform, and what customers say about the service.
+      </p>
+    </div>
+
+    <div class="stories-grid">
+      <div class="stories-feature">
+        <figure class="feature-card" aria-live="polite">
+          <img [src]="review().photo" alt="" class="feature-photo" loading="lazy" />
+          <div class="feature-body">
+            <blockquote class="feature-quote">“{{ review().quote }}”</blockquote>
+            <figcaption>
+              <span class="feature-name">{{ review().author }}</span>
+              <span class="feature-role">{{ review().role }}</span>
+            </figcaption>
+          </div>
+        </figure>
+
+        <div class="feature-nav">
+          <button type="button" class="feature-btn" aria-label="Previous review" (click)="move(-1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <span class="feature-line" aria-hidden="true"></span>
+          <button type="button" class="feature-btn is-primary" aria-label="Next review" (click)="move(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      @for (role of roles; track role.name) {
+        <article class="story-card">
+          <p class="story-text">{{ role.story }}</p>
+          <div class="story-meta">
+            <span class="story-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                @switch (role.name) {
+                  @case ('Residents') {
+                    <path d="M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6"></path>
+                  }
+                  @case ('Businesses') {
+                    <path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"></path>
+                  }
+                  @case ('Operators') {
+                    <path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"></path>
+                    <circle cx="7" cy="18" r="2"></circle>
+                    <circle cx="18" cy="18" r="2"></circle>
+                  }
+                  @default {
+                    <path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"></path>
+                  }
+                }
+              </svg>
+            </span>
+            <span class="story-who">
+              <span class="story-name">{{ role.name }}</span>
+              <span class="story-detail">{{ role.detail }}</span>
+            </span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

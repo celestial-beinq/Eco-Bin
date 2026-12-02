@@ -1,0 +1,37 @@
+<section class="recycling" aria-labelledby="recycling-title">
+  <div class="container">
+    <div class="recycling-top">
+      <div>
+        <h2 class="recycling-title" id="recycling-title">What You Can Recycle</h2>
+        <ul class="recycling-materials">
+          @for (item of materials; track item.name) {
+            <li>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.tip }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+      <img
+        src="/images/about-recycling.jpg"
+        alt="Hand placing a plastic bottle into a blue recycling bin"
+        class="recycling-photo"
+        width="736"
+        height="725"
+      />
+    </div>
+
+    <h2 class="recycling-title">How Recycling Works</h2>
+    <ol class="recycling-steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <li>
+          <span class="step-number" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </li>
+      }
+    </ol>
+
+    <a routerLink="/contact" class="recycling-btn">Request a Recycling Pickup</a>
+  </div>
+</section>

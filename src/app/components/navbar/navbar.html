@@ -9,27 +9,18 @@
 
       <!-- 2. Navlinks in Center -->
       <div class="nav-links-desktop">
-        <a
-          routerLink="/"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="nav-link"
-          (click)="closeMenus()"
-        >
-          Home
-        </a>
-
-        <a routerLink="/" fragment="about" class="nav-link" (click)="closeMenus()">
-          About
-        </a>
-
-        <a routerLink="/" fragment="services" class="nav-link" (click)="closeMenus()">
-          Service
-        </a>
-
-        <a routerLink="/" fragment="contact" class="nav-link" (click)="closeMenus()">
-          Contact
-        </a>
+        @for (link of links; track link.path) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            class="nav-link"
+            (click)="closeMenus()"
+          >
+            {{ link.label }}
+          </a>
+        }
       </div>
 
       <!-- 3. Sign In & Get Started Button on Right -->
@@ -57,10 +48,9 @@
 
     @if (mobileMenuOpen()) {
       <div class="mobile-drawer">
-        <a routerLink="/" class="mobile-link" (click)="closeMenus()">Home</a>
-        <a routerLink="/" fragment="about" class="mobile-link" (click)="closeMenus()">About</a>
-        <a routerLink="/" fragment="services" class="mobile-link" (click)="closeMenus()">Service</a>
-        <a routerLink="/" fragment="contact" class="mobile-link" (click)="closeMenus()">Contact</a>
+        @for (link of links; track link.path) {
+          <a [routerLink]="link.path" class="mobile-link" (click)="closeMenus()">{{ link.label }}</a>
+        }
         <a routerLink="/sign-in" class="mobile-link" (click)="closeMenus()">Sign In</a>
         <a routerLink="/sign-up" class="nav-cta mobile-cta" (click)="closeMenus()">
           Get Started
