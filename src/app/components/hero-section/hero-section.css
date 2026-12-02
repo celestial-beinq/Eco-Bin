@@ -22,6 +22,11 @@
   transition: opacity 1s ease;
 }
 
+/* Keeps the hand and bottle in frame */
+.hero-slide:first-child {
+  object-position: center 40%;
+}
+
 .hero-slide.is-active {
   opacity: 1;
 }
