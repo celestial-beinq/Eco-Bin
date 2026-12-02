@@ -704,6 +704,32 @@ app-quick-booking {
   }
 }
 
+/* Mobile: the cards sit in one row and swipe sideways; the next card peeks in */
+@media (max-width: 767.98px) {
+  .hauling-three-grid {
+    --bs-gutter-x: 16px;
+    flex-wrap: nowrap;
+    max-width: none;
+    margin-inline: -12px;
+    padding: 0 4px 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
+  }
+
+  .hauling-three-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hauling-three-grid > * {
+    flex: 0 0 84%;
+    max-width: 340px;
+    scroll-snap-align: start;
+  }
+}
+
 
 /* ========================================================
    SECTION: Reviews & Testimonials (Image 7)
