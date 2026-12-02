@@ -1,4 +1,5 @@
 // Runs the production build locally: npm run build, then npm run serve:ssr:Eco-Bin
+import '@angular/compiler'; // @angular/ssr/node is not precompiled outside the app bundle
 import { createWebRequestFromNodeRequest, writeResponseToNodeResponse } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
