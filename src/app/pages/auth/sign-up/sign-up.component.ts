@@ -73,6 +73,15 @@ export class SignUpComponent {
     return { score: 3, label: 'Strong', class: 'strength-strong' };
   }
 
+  /** Keeps digits only, up to 11, for both typing and pasting. */
+  setPhone(value: string, input: HTMLInputElement): void {
+    const digits = value.replace(/[^0-9]/g, '').slice(0, 11);
+    this.formData.phone = digits;
+    if (input.value !== digits) {
+      input.value = digits;
+    }
+  }
+
   selectRole(role: UserRole): void {
     this.selectedRole.set(role);
     this.errorMessage.set('');
