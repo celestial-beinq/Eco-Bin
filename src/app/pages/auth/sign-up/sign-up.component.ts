@@ -1,5 +1,5 @@
-import { Component, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { TitleCasePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -8,11 +8,21 @@ export type UserRole = 'resident' | 'business';
 @Component({
   selector: 'app-sign-up',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [TitleCasePipe, RouterModule, FormsModule],
   templateUrl: './sign-up.component.html',
-  styleUrls: ['./sign-up.component.css']
+  // Shares the sign-in design; this page only adds its own extras
+  styleUrls: ['../sign-in/sign-in.component.css', './sign-up.component.css']
 })
 export class SignUpComponent {
+  readonly steps = [
+    { title: 'Create your account', hint: 'Choose your account type and tell us your name.' },
+    { title: 'How can we reach you?', hint: 'Add your contact details and location.' },
+    { title: 'Secure your account', hint: 'Choose a password to finish.' }
+  ];
+
+  step = signal(0);
+  private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+
   selectedRole = signal<UserRole>('resident');
   showPassword = signal<boolean>(false);
   showConfirmPassword = signal<boolean>(false);
@@ -49,7 +59,8 @@ export class SignUpComponent {
     confirmPassword: ''
   };
 
-  passwordStrength = computed(() => {
+  // A getter, not computed(): formData is not a signal, so computed() would never update
+  get passwordStrength() {
     const pwd = this.formData.password;
     if (!pwd) return { score: 0, label: 'None', class: '' };
     let score = 0;
@@ -61,7 +72,7 @@ export class SignUpComponent {
     if (score <= 1) return { score: 1, label: 'Weak', class: 'strength-weak' };
     if (score <= 3) return { score: 2, label: 'Medium', class: 'strength-medium' };
     return { score: 3, label: 'Strong', class: 'strength-strong' };
-  });
+  }
 
   selectRole(role: UserRole): void {
     this.selectedRole.set(role);
@@ -76,44 +87,24 @@ export class SignUpComponent {
     this.showConfirmPassword.update(v => !v);
   }
 
+  // No social provider is connected yet, so say so instead of failing silently
+  socialSignUp(provider: string): void {
+    this.errorMessage.set(`${provider} sign-up isn't available yet. Fill in the form instead.`);
+  }
+
+  back(): void {
+    this.goTo(this.step() - 1);
+  }
+
   onSubmit(): void {
-    this.errorMessage.set('');
-
-    const role = this.selectedRole();
-
-    // Validations
-    if (role === 'business' && !this.formData.businessName.trim()) {
-      this.errorMessage.set('Please enter your business or company name.');
+    const error = this.validateStep();
+    this.errorMessage.set(error);
+    if (error) {
       return;
     }
 
-    if (!this.formData.fullName.trim()) {
-      this.errorMessage.set(role === 'business' ? 'Please enter the contact person’s full name.' : 'Please enter your full name.');
-      return;
-    }
-
-    if (!this.formData.email.trim() || !this.formData.email.includes('@')) {
-      this.errorMessage.set('Please enter a valid email address.');
-      return;
-    }
-
-    if (!this.formData.phone.trim()) {
-      this.errorMessage.set('Please provide a contact phone number.');
-      return;
-    }
-
-    if (!this.formData.password || this.formData.password.length < 6) {
-      this.errorMessage.set('Password must be at least 6 characters long.');
-      return;
-    }
-
-    if (this.formData.password !== this.formData.confirmPassword) {
-      this.errorMessage.set('Passwords do not match. Please verify and try again.');
-      return;
-    }
-
-    if (!this.agreeTerms()) {
-      this.errorMessage.set('You must accept the terms of service and LGA privacy guidelines to proceed.');
+    if (this.step() < this.steps.length - 1) {
+      this.goTo(this.step() + 1);
       return;
     }
 
@@ -124,5 +115,35 @@ export class SignUpComponent {
       this.isSubmitting.set(false);
       this.submitSuccess.set(true);
     }, 1400);
+  }
+
+  private goTo(step: number): void {
+    this.errorMessage.set('');
+    this.step.set(step);
+    // Moves keyboard and screen reader users to the top of the new step
+    this.heading()?.nativeElement.focus();
+  }
+
+  /** Returns the first problem on the current step, or an empty string. */
+  private validateStep(): string {
+    const data = this.formData;
+    const isBusiness = this.selectedRole() === 'business';
+
+    if (this.step() === 0) {
+      if (isBusiness && !data.businessName.trim()) return 'Please enter your business or company name.';
+      if (!data.fullName.trim()) {
+        return isBusiness ? 'Please enter the contact person’s full name.' : 'Please enter your full name.';
+      }
+    } else if (this.step() === 1) {
+      if (!data.email.trim() || !data.email.includes('@')) return 'Please enter a valid email address.';
+      if (!data.phone.trim()) return 'Please provide a contact phone number.';
+    } else {
+      if (data.password.length < 6) return 'Password must be at least 6 characters long.';
+      if (data.password !== data.confirmPassword) return 'Passwords do not match. Please verify and try again.';
+      if (!this.agreeTerms()) {
+        return 'You must accept the terms of service and LGA privacy guidelines to proceed.';
+      }
+    }
+    return '';
   }
 }
