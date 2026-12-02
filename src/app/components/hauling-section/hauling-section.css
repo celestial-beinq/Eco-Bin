@@ -1,0 +1,184 @@
+.hauling-property-section {
+  background-color: #0c3822;
+  color: #ffffff;
+  padding: 96px 0 96px;
+}
+
+.hauling-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.hauling-title {
+  font-size: clamp(28px, 4.2vw, 44px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 18px 0 14px;
+  letter-spacing: -0.025em;
+}
+
+.hauling-subtitle {
+  font-size: 16px;
+  color: #b5d8c3;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.hauling-card-item {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 18px;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hauling-card-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+}
+
+.hauling-thumb-wrap {
+  width: 100%;
+  height: 185px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.hauling-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hauling-card-content {
+  padding: 18px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.hauling-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.hauling-card-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.hauling-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hauling-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+.check-circle-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #0c3822;
+  color: #a3f234;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hauling-card-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+  margin-top: auto;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.action-arrow {
+  transition: transform 0.2s ease;
+}
+
+.hauling-card-action:hover .action-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 992px) {
+  .hauling-three-grid {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hauling-property-section {
+    padding: 64px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hauling-card-item {
+    padding: 14px;
+  }
+
+  .hauling-thumb-wrap {
+    height: 160px;
+  }
+}
+
+/* Mobile: the cards sit in one row and swipe sideways; the next card peeks in */
+@media (max-width: 767.98px) {
+  .hauling-three-grid {
+    --bs-gutter-x: 16px;
+    flex-wrap: nowrap;
+    max-width: none;
+    margin-inline: -12px;
+    padding: 0 4px 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
+  }
+
+  .hauling-three-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hauling-three-grid > * {
+    display: flex;
+    flex: 0 0 84%;
+    max-width: 340px;
+    scroll-snap-align: start;
+  }
+
+  .hauling-three-grid .hauling-card-item {
+    width: 100%;
+  }
+}

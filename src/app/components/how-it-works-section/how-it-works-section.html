@@ -1,0 +1,74 @@
+<section class="how-it-works-section" id="how-it-works">
+  <div class="container">
+    <div class="how-it-works-layout">
+
+      <!-- Left Intro Column -->
+      <div class="how-it-works-intro">
+        <div class="badge-pill-light">How it Works</div>
+        <h2 class="how-it-works-title">
+          Making Waste Management Work Better.
+        </h2>
+        <p class="how-it-works-desc">
+          A coordinated digital platform connecting residents, businesses, operators, and administrators across the Local Government Area for cleaner, healthier communities.
+        </p>
+
+        <div class="how-it-works-cta">
+          <a routerLink="/contact" class="btn-learn-more-lime">
+            <span>Get in Touch</span>
+            <span class="btn-arrow-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Steps Grid -->
+      <div class="how-it-works-grid">
+        @for (item of howItWorksSteps; track item.step) {
+          <div class="step-card">
+            <div class="step-badge-wrap">
+              <div class="step-badge">
+                <span class="step-icon">
+                  @if (item.icon === 'report') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  } @else if (item.icon === 'collection') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  } @else if (item.icon === 'recovery') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-.9 1.8 1.8 0 0 1 0-1.8L7.2 9.5"></path>
+                      <path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-.9 1.8 1.8 0 0 0 0-1.8l-4.1-7.1"></path>
+                      <path d="M9.1 5.4a1.8 1.8 0 0 1 3.2 0l4.2 7.3"></path>
+                    </svg>
+                  } @else if (item.icon === 'impact') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="20" x2="18" y2="10"></line>
+                      <line x1="12" y1="20" x2="12" y2="4"></line>
+                      <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                  }
+                </span>
+                <span class="step-num">{{ item.step }}</span>
+              </div>
+            </div>
+
+            <h3 class="step-card-title">{{ item.title }}</h3>
+            <p class="step-card-desc">{{ item.desc }}</p>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>

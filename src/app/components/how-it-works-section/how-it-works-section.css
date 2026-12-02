@@ -1,0 +1,140 @@
+.how-it-works-section {
+  background-color: #ffffff;
+  color: #111827;
+  padding: 100px 0;
+  border-top: 1px solid #f0f4ee;
+}
+
+.how-it-works-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: clamp(40px, 5vw, 68px);
+  align-items: start;
+}
+
+.how-it-works-intro {
+  position: sticky;
+  top: 110px;
+}
+
+.how-it-works-title {
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #111827;
+  letter-spacing: -0.03em;
+  margin: 18px 0 16px;
+}
+
+.how-it-works-desc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #64748b;
+  margin-bottom: 32px;
+  max-width: 440px;
+}
+
+.how-it-works-cta {
+  display: flex;
+}
+
+.how-it-works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.step-card {
+  background-color: #edf5eb;
+  border-radius: 20px;
+  padding: 30px 26px 32px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+  background-color: #e5f0e3;
+}
+
+.step-badge-wrap {
+  display: flex;
+  margin-bottom: 28px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #ffffff;
+  padding: 6px 8px 6px 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
+}
+
+.step-icon svg {
+  width: 17px;
+  height: 17px;
+  stroke: #111827;
+  display: block;
+}
+
+.step-num {
+  background-color: #a4eb34;
+  color: #0e2a16;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  letter-spacing: -0.01em;
+}
+
+.step-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.step-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5d6d7e;
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .how-it-works-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .how-it-works-intro {
+    position: static;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .how-it-works-section {
+    padding: 64px 0;
+  }
+
+  .how-it-works-grid {
+    grid-template-columns: 1fr;
+  }
+}

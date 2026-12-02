@@ -1,0 +1,57 @@
+<section class="hauling-property-section" id="hauling">
+  <div class="container">
+    
+    <!-- Section Header -->
+    <div class="hauling-header text-center mb-5">
+      <div class="badge-pill-light">One crew, every property</div>
+      <h2 class="hauling-title">
+        Every Space Deserves a<br>
+        Cleaner Environment
+      </h2>
+      <p class="hauling-subtitle mx-auto">
+        From single-item pickups to full-property cleanouts, one licensed crew handles it all.
+      </p>
+    </div>
+
+    <!-- 3 Property Cards Grid via Bootstrap Rows and Cols -->
+    <div class="row g-4 hauling-three-grid justify-content-md-center">
+      @for (card of haulingCards; track card.title) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="hauling-card-item h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="hauling-thumb-wrap">
+                <img [src]="card.image" [alt]="card.title" class="hauling-thumb-img w-100" />
+              </div>
+              <div class="hauling-card-content">
+                <span class="hauling-tag">{{ card.category }}</span>
+                <h3 class="hauling-card-heading">{{ card.title }}</h3>
+
+                <ul class="hauling-check-list">
+                  @for (check of card.checklist; track check) {
+                    <li class="hauling-check-item">
+                      <span class="check-circle-icon">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                      <span class="check-item-text">{{ check }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="px-2 pb-2">
+              <a routerLink="/contact" class="hauling-card-action">
+                <span>{{ card.linkText }}</span>
+                <span class="action-arrow">→</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

@@ -199,3 +199,74 @@ button:focus-visible {
 .animate-pulse-subtle {
   animation: pulseSubtle 3s infinite ease-in-out;
 }
+
+/* ========================================================
+   COMMON PILL BADGES
+   ======================================================== */
+.badge-pill-lime {
+  display: inline-block;
+  padding: 6px 16px;
+  background-color: #e5f8cc;
+  color: #3f5d17;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: -0.01em;
+}
+
+.badge-pill-light {
+  display: inline-block;
+  padding: 6px 16px;
+  background-color: #d6f89e;
+  color: #0b341d;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: -0.01em;
+}
+
+.btn-learn-more-lime {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #a4eb34;
+  color: #0c2010;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 6px 6px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(164, 235, 52, 0.32);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(164, 235, 52, 0.5);
+}
+
+.btn-learn-more-lime:hover {
+  background-color: #b5f543;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(164, 235, 52, 0.45);
+  color: #08170b;
+}
+
+.btn-arrow-circle {
+  width: 28px;
+  height: 28px;
+  background-color: #0d2212;
+  color: #ffffff;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-learn-more-lime:hover .btn-arrow-circle {
+  transform: translateX(2px);
+  background-color: #000000;
+}
+
+.btn-arrow-circle svg {
+  width: 14px;
+  height: 14px;
+  stroke: #ffffff;
+}

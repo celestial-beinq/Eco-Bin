@@ -1,0 +1,71 @@
+<section class="faqs-section" id="faqs">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center faqs-layout-grid">
+      
+      <!-- Left Column: Title, Subtitle & Social Icons -->
+      <div class="col-12 col-lg-5 faqs-info-col">
+        <div class="badge-pill-light mb-3">FAQs</div>
+        <h2 class="faqs-title">Answers to Common Questions About Services.</h2>
+        <p class="faqs-sub">
+          Find quick answers about pickup scheduling, accepted items, pricing, service areas, and how EcoBin handles junk removal responsibly.
+        </p>
+
+        <!-- Social Links -->
+        <div class="faqs-socials d-flex align-items-center gap-2 mt-4">
+          <a href="#" class="faq-social-link" aria-label="Facebook" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          <a href="#" class="faq-social-link" aria-label="Instagram" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" class="faq-social-link" aria-label="X" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="#" class="faq-social-link" aria-label="LinkedIn" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Accordion Card -->
+      <div class="col-12 col-lg-7 faqs-accordion-col">
+        <div class="faqs-accordion-card">
+          @for (faq of faqs; track faq.question; let i = $index) {
+            <div class="faq-accordion-item" [class.is-open]="faq.open">
+              <button
+                type="button"
+                class="faq-question-btn d-flex justify-content-between align-items-center w-100"
+                (click)="toggleFaq(i)"
+                [attr.aria-expanded]="faq.open">
+                <span class="faq-q-text" [class.is-active]="faq.open">{{ faq.question }}</span>
+                <span class="faq-chevron" [class.rotated]="faq.open" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              @if (faq.open) {
+                <div class="faq-answer-panel">
+                  <p class="faq-a-text mb-0">{{ faq.answer }}</p>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
