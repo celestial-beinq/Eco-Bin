@@ -428,16 +428,12 @@
   .auth-card {
     grid-template-columns: 1fr;
     max-width: 560px;
-  }
-
-  .brand-copy {
-    margin: 24px auto;
-  }
-
-  .brand-photo {
-    flex: none;
-    height: 200px;
     min-height: 0;
+  }
+
+  /* Small screens show only the form */
+  .auth-brand {
+    display: none;
   }
 
   .auth-main {
@@ -454,18 +450,6 @@
     padding: 10px;
     border-width: 4px;
     border-radius: 22px;
-  }
-
-  .auth-brand {
-    padding: 20px 16px 16px;
-  }
-
-  .brand-photo {
-    display: none;
-  }
-
-  .brand-copy {
-    margin: 20px auto 8px;
   }
 }
 
