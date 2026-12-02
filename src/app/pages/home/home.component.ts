@@ -1,27 +1,18 @@
 import { Component } from '@angular/core';
 import { HeroSection } from '../../components/hero-section/hero-section';
-import { AboutSection } from '../../components/about-section/about-section';
+import { QuickBookingComponent } from '../../components/quick-booking/quick-booking';
 import { SolutionsSection } from '../../components/solutions-section/solutions-section';
-import { ServicesSection } from '../../components/services-section/services-section';
-import { HowItWorksSection } from '../../components/how-it-works-section/how-it-works-section';
+import { UserStories } from '../../components/user-stories/user-stories';
 import { CtaBanner } from '../../components/cta-banner/cta-banner';
 
 @Component({
   selector: 'app-home',
-  imports: [
-    HeroSection,
-    AboutSection,
-    SolutionsSection,
-    ServicesSection,
-    HowItWorksSection,
-    CtaBanner,
-  ],
+  imports: [HeroSection, QuickBookingComponent, SolutionsSection, UserStories, CtaBanner],
   template: `
     <app-hero-section />
-    <app-about-section />
+    <app-quick-booking />
     <app-solutions-section />
-    <app-services-section />
-    <app-how-it-works-section />
+    <app-user-stories />
     <app-cta-banner />
   `,
 })
