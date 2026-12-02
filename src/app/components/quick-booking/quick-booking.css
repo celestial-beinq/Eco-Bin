@@ -149,4 +149,34 @@
   .booking-card {
     padding: 20px;
   }
+
+  /* Fields sit on one line and swipe sideways, out to the card's edges */
+  .booking-form {
+    flex-wrap: nowrap;
+    margin-inline: -20px;
+    padding: 0 12px 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+    scrollbar-width: none;
+  }
+
+  .booking-form::-webkit-scrollbar {
+    display: none;
+  }
+
+  .booking-col,
+  .booking-btn-col {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .booking-col {
+    width: 236px;
+  }
+
+  .booking-btn-col {
+    width: auto;
+  }
 }
