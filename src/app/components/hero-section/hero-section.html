@@ -1,18 +1,28 @@
-<section class="hero" aria-label="EcoBin Professional Waste Management Hero">
-  <div class="hero-backdrop" aria-hidden="true"></div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-backdrop" aria-hidden="true">
+    @for (slide of slides; track slide.src; let i = $index) {
+      <img
+        [src]="slide.src"
+        alt=""
+        class="hero-slide"
+        [class.is-active]="i === current()"
+        [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+      />
+    }
+  </div>
 
   <div class="container hero-inner">
     <div class="hero-main">
-      <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
-        Professional <span style="color: #a4eb34;">Waste Management</span> for Your Home &amp; Business
+      <h1 class="hero-title" id="hero-title">
+        One connected network for waste collection across our LGA
       </h1>
 
-      <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
-        Scheduled garbage collection, dumpster rental, recycling support, and bulk waste removal with clear service options and responsible disposal.
+      <p class="hero-subtitle">
+        Residents report waste problems, businesses arrange collections, and operators manage their assigned jobs, all in one coordinated system.
       </p>
 
-      <div class="hero-actions" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
-        <a routerLink="/contact" class="hero-btn hero-btn-primary">
+      <div class="hero-actions">
+        <a routerLink="/sign-up" class="hero-btn hero-btn-primary">
           <span class="hero-btn-text">Get a Quote</span>
           <span class="hero-btn-arrow-box" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -34,26 +44,49 @@
       </div>
     </div>
 
-    <div class="hero-bottom">
-      <a routerLink="/" fragment="services" class="case-card" aria-label="Learn about EcoBin services" data-aos="fade-up"
-        data-aos-delay="350" data-aos-duration="850">
-        <img src="/images/about-truck.jpg" alt="EcoBin clean collection truck"
-          class="case-thumb" width="112" height="112" />
-        <div class="case-body">
-          <span class="case-client">EcoBin ™</span>
-          <p class="case-desc">
-            Dependable, clean curbside pickup and dumpster rentals.
-          </p>
-          <span class="case-cta">
-            <span class="case-cta-text">View Services</span>
-            <span aria-hidden="true">→</span>
-          </span>
-        </div>
-      </a>
+    <a routerLink="/" fragment="services" class="service-card">
+      <img src="/images/about-truck.jpg" alt="" class="service-thumb" width="72" height="72" />
+      <span class="service-body">
+        <span class="service-desc">Dependable, clean curbside pickup and dumpster rentals.</span>
+        <span class="service-cta">View Services</span>
+      </span>
+    </a>
 
-      <div class="hero-watermark" data-aos="fade-up" data-aos-delay="400" data-aos-duration="850">
-        <span class="watermark-text">EcoBin</span>
+    <div class="slide-footer">
+      <div class="slide-controls" role="group" aria-label="Background slideshow">
+        @for (slide of slides; track slide.src; let i = $index) {
+          <button
+            type="button"
+            class="slide-dot"
+            [class.is-active]="i === current()"
+            [attr.aria-label]="'Show photo ' + (i + 1) + ' of ' + slides.length"
+            [attr.aria-current]="i === current() ? 'true' : null"
+            (click)="goTo(i)"
+          ></button>
+        }
+        <button
+          type="button"
+          class="slide-toggle"
+          [attr.aria-label]="playing() ? 'Pause slideshow' : 'Play slideshow'"
+          (click)="togglePlaying()"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            @if (playing()) {
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+            } @else {
+              <path d="M8 5v14l11-7z"></path>
+            }
+          </svg>
+        </button>
       </div>
+
+      <p class="slide-credit">
+        @if (credit(); as c) {
+          Photo: <a [href]="c.url" target="_blank" rel="noopener">{{ c.author }}</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+          (cropped and tinted)
+        }
+      </p>
     </div>
   </div>
 </section>
