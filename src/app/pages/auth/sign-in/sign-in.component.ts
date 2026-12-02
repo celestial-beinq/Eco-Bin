@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../../shared/auth';
 
 @Component({
   selector: 'app-sign-in',
@@ -12,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class SignInComponent {
   private router = inject(Router);
+  private auth = inject(AuthService);
 
   showPassword = signal<boolean>(false);
   rememberMe = signal<boolean>(true);
@@ -33,7 +35,7 @@ export class SignInComponent {
     this.errorMessage.set(`${provider} sign-in isn't available yet. Use your email or phone number instead.`);
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     this.errorMessage.set('');
     if (!this.formData.identifier.trim()) {
       this.errorMessage.set('Please enter your email or phone number.');
@@ -46,13 +48,24 @@ export class SignInComponent {
 
     this.isSubmitting.set(true);
 
-    // Simulate login API call
-    setTimeout(() => {
-      this.isSubmitting.set(false);
-      this.submitSuccess.set(true);
+    const result = await this.auth.signIn(
+      this.formData.identifier,
+      this.formData.password,
+      this.rememberMe()
+    );
+    this.isSubmitting.set(false);
 
-      // Show the success message briefly, then go to the admin dashboard
-      setTimeout(() => this.router.navigate(['/admin']), 800);
-    }, 1200);
+    if (result !== 'ok') {
+      this.errorMessage.set(
+        result === 'invalid'
+          ? 'That email and password don’t match. Check them and try again.'
+          : 'Sign-in is unavailable right now. Please try again later.'
+      );
+      return;
+    }
+
+    this.submitSuccess.set(true);
+    // Show the success message briefly, then go to the admin dashboard
+    setTimeout(() => this.router.navigate(['/admin']), 800);
   }
 }

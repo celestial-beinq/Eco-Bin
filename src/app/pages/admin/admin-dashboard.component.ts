@@ -1,9 +1,10 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../components/icon/icon.component';
 import { TablePagerComponent } from '../../components/table-pager/table-pager.component';
+import { AuthService } from '../../shared/auth';
 import { TablePager } from '../../shared/table-pager';
 
 export interface HaulerCrewCard {
@@ -300,6 +301,18 @@ export interface AdminNotification {
   styleUrls: ['./admin-dashboard.component.css']
 })
 export class AdminDashboardComponent {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  async signOut(event: Event): Promise<void> {
+    event.preventDefault();
+    if (await this.auth.signOut()) {
+      await this.router.navigate(['/']);
+    } else {
+      this.triggerToast('Could not sign out. Check your connection and try again.');
+    }
+  }
+
   // Sidebar state
   sidebarOpen = signal<boolean>(true);
   mobileSidebarOpen = signal<boolean>(false);
