@@ -1,4 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+
+const ROTATE_MS = 4000;
 
 @Component({
   selector: 'app-solutions-section',
@@ -41,6 +43,38 @@ export class SolutionsSection {
     },
   ];
 
-  protected readonly selected = signal(1);
+  protected readonly selected = signal(0);
   protected readonly current = computed(() => this.solutions[this.selected()]);
+
+  // Hovering or focusing the panel holds the current item
+  protected readonly hovered = signal(false);
+  protected readonly focused = signal(false);
+
+  private timer?: ReturnType<typeof setInterval>;
+
+  constructor() {
+    // Browser only, and never for visitors who prefer reduced motion
+    afterNextRender(() => {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.startTimer();
+      }
+    });
+    inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+  }
+
+  protected select(index: number): void {
+    this.selected.set(index);
+    if (this.timer) {
+      this.startTimer();
+    }
+  }
+
+  private startTimer(): void {
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      if (!this.hovered() && !this.focused()) {
+        this.selected.update((i) => (i + 1) % this.solutions.length);
+      }
+    }, ROTATE_MS);
+  }
 }

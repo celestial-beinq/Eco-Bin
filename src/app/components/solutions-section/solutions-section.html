@@ -15,7 +15,13 @@
       </p>
     </div>
 
-    <div class="solutions-panel">
+    <div
+      class="solutions-panel"
+      (pointerenter)="hovered.set($event.pointerType === 'mouse')"
+      (pointerleave)="hovered.set(false)"
+      (focusin)="focused.set(true)"
+      (focusout)="focused.set(false)"
+    >
       <div class="solutions-list">
         @for (item of solutions; track item.title; let i = $index) {
           <button
@@ -23,7 +29,7 @@
             class="solution"
             [class.is-active]="i === selected()"
             [attr.aria-pressed]="i === selected()"
-            (click)="selected.set(i)"
+            (click)="select(i)"
           >
             <span class="solution-number" aria-hidden="true">0{{ i + 1 }}</span>
             <span class="solution-text">
@@ -36,7 +42,7 @@
 
       <div class="solutions-visual">
         <img [src]="current().image" [alt]="current().alt" loading="lazy" />
-        <div class="solutions-stat" aria-live="polite">
+        <div class="solutions-stat" [attr.aria-live]="focused() ? 'polite' : 'off'">
           <span class="solutions-stat-number">{{ current().stat }}</span>
           <span class="solutions-stat-label">{{ current().statLabel }}</span>
         </div>
