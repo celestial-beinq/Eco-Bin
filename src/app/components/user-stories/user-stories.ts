@@ -32,10 +32,10 @@ export class UserStories {
 
   protected readonly reviews = [
     {
-      quote: 'Booked a couch removal at 9am — they were here by noon, took it down two flights of stairs, and left no scuff marks. Flat $149.',
-      author: 'Sarah M.',
-      role: 'Homeowner, Riverside',
-      photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=640&h=900&fit=crop&crop=face'
+      quote: 'I booked them by 9am to carry my old sofa. Before 12 they don reach, brought it down two flights of stairs, no scratch on my wall. Flat ₦45,000, no wahala.',
+      author: 'Amaka O.',
+      role: 'Homeowner, Surulere',
+      photo: 'https://images.unsplash.com/photo-1531123414780-f74242c2b052?w=640&h=900&fit=crop&crop=top'
     },
     {
       quote: 'We rebuilt our dining room and they hauled out every booth, table, and old fryer the same night. Quiet, fast, professional.',
