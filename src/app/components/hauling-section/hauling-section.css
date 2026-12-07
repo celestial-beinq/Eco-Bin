@@ -94,7 +94,7 @@
 }
 
 .haul-summary {
-  margin: 0;
+  margin: 0 0 20px;
   font-size: 15px;
   line-height: 1.5;
   color: #4b5563;
@@ -103,7 +103,7 @@
 .haul-checks {
   display: grid;
   gap: 10px;
-  margin: 20px 0 24px;
+  margin: auto 0 24px;
   padding: 20px 0 0;
   border-top: 1px solid #e8ecea;
   list-style: none;
@@ -133,7 +133,6 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: auto;
   min-height: 48px;
   border-radius: 9999px;
   background-color: #0c3822;
