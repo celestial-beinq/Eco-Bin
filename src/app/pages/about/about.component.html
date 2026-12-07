@@ -1,0 +1,95 @@
+<app-page-header
+  title="About EcoBin"
+  intro="One coordinated system for cleaner, healthier and more sustainable communities across Lagos."
+/>
+
+<!-- Who we are -->
+<section class="ab-intro" aria-labelledby="ab-intro-title">
+  <div class="container ab-intro-grid">
+    <div>
+      <span class="ab-badge">Who we are</span>
+      <h2 class="ab-title" id="ab-intro-title">Waste management, in one coordinated system</h2>
+      <p class="ab-text">
+        EcoBin connects residents, businesses, collection crews and recyclers across the LGA. You report or book,
+        we collect, and every job is tracked from request to responsible disposal.
+      </p>
+      <div class="ab-actions">
+        <a routerLink="/contact" class="ab-btn ab-btn-primary">Request a pickup</a>
+        <a routerLink="/services" class="ab-btn ab-btn-ghost">See our services</a>
+      </div>
+    </div>
+    <img src="/images/hero-bg-2.JPG" alt="A hand dropping a plastic bottle into a blue recycling bin" class="ab-photo" />
+  </div>
+
+  <div class="container">
+    <dl class="ab-stats">
+      @for (stat of stats; track stat.label) {
+        <div class="ab-stat">
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<!-- Vision, mission, who it's for -->
+<section class="ab-purpose" aria-labelledby="ab-purpose-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="ab-purpose-title">Our purpose</h2>
+    <div class="ab-purpose-grid">
+      <article class="ab-card ab-card-dark">
+        <h3>Our vision</h3>
+        <p>Clean, healthy neighbourhoods across Lagos, where waste is treated as a resource.</p>
+      </article>
+      <article class="ab-card">
+        <h3>Our mission</h3>
+        <p>Reliable, organised collection that links every part of the waste chain, from your bin to the recycler.</p>
+      </article>
+    </div>
+
+    <h3 class="ab-roles-title">Who EcoBin is for</h3>
+    <ul class="ab-roles">
+      @for (role of roles; track role.name) {
+        <li class="ab-role">
+          <span class="ab-role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              @switch (role.icon) {
+                @case ('home') { <path d="M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6"></path> }
+                @case ('shop') { <path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"></path> }
+                @case ('truck') {
+                  <path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"></path>
+                  <circle cx="7" cy="18" r="2"></circle>
+                  <circle cx="18" cy="18" r="2"></circle>
+                }
+                @default { <path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"></path> }
+              }
+            </svg>
+          </span>
+          <span>
+            <strong>{{ role.name }}</strong>
+            <span class="ab-role-text">{{ role.text }}</span>
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-hauling-section />
+
+<!-- Call to action -->
+<section class="ab-cta-wrap" aria-labelledby="ab-cta-title">
+  <div class="container">
+    <div class="ab-cta">
+      <div>
+        <h2 class="ab-cta-title" id="ab-cta-title">Ready for a cleaner street?</h2>
+        <p class="ab-cta-text">Book a pickup in minutes, or create an account to track every request.</p>
+      </div>
+      <div class="ab-actions">
+        <a routerLink="/contact" class="ab-btn ab-btn-dark">Request a pickup</a>
+        <a routerLink="/sign-up" class="ab-btn ab-btn-outline">Create an account</a>
+      </div>
+    </div>
+  </div>
+</section>
