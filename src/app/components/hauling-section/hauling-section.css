@@ -31,47 +31,63 @@
   color: #b5d8c3;
 }
 
-.haul-list {
+.haul-grid {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.haul-item {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1.15fr) minmax(0, 1fr) auto;
-  grid-template-areas: 'img main checks btn';
-  align-items: center;
-  gap: 32px;
-  padding: 14px 28px 14px 14px;
-  border-radius: 20px;
+.haul-card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 24px;
   background-color: #ffffff;
   color: #04201a;
 }
 
-.haul-img {
-  grid-area: img;
-  display: block;
-  width: 100%;
-  height: 136px;
-  object-fit: cover;
-  border-radius: 14px;
+.haul-media {
+  position: relative;
 }
 
-.haul-main {
-  grid-area: main;
+.haul-img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 16px;
 }
 
 .haul-tag {
-  display: block;
-  margin-bottom: 4px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #04201a;
+}
+
+.haul-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 16px 14px;
+}
+
+.haul-num {
+  margin-bottom: 8px;
   font-size: 13px;
-  font-weight: 500;
-  color: #6b7280;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6aa31a;
 }
 
 .haul-name {
-  margin: 0 0 6px;
-  font-size: 21px;
+  margin: 0 0 8px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -85,11 +101,11 @@
 }
 
 .haul-checks {
-  grid-area: checks;
   display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+  gap: 10px;
+  margin: 20px 0 24px;
+  padding: 20px 0 0;
+  border-top: 1px solid #e8ecea;
   list-style: none;
 }
 
@@ -108,24 +124,24 @@
   height: 18px;
   padding: 3px;
   border-radius: 50%;
-  background-color: #0c3822;
-  color: #a3f234;
+  background-color: #e6f7c8;
+  color: #0c3822;
 }
 
 .haul-btn {
-  grid-area: btn;
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 18px;
+  margin-top: auto;
+  min-height: 48px;
   border-radius: 9999px;
-  background-color: #9fe826;
-  color: #04201a;
-  font-size: 14.5px;
+  background-color: #0c3822;
+  color: #ffffff;
+  font-size: 15px;
   font-weight: 700;
-  white-space: nowrap;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .haul-btn svg {
@@ -135,7 +151,8 @@
 }
 
 .haul-btn:hover {
-  background-color: #b4f53c;
+  background-color: #9fe826;
+  color: #04201a;
 }
 
 .haul-btn:hover svg {
@@ -143,51 +160,45 @@
 }
 
 .haul-btn:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid #0c3822;
   outline-offset: 3px;
 }
 
-@media (max-width: 1199.98px) {
-  .haul-item {
-    grid-template-columns: 220px minmax(0, 1fr);
-    grid-template-areas:
-      'img main'
-      'img checks'
-      'img btn';
-    align-items: start;
-    gap: 14px 28px;
-    padding: 14px 24px 14px 14px;
+/* Tablet: one card per row, photo on the left */
+@media (max-width: 991.98px) {
+  .haul-grid {
+    grid-template-columns: 1fr;
   }
 
-  .haul-main {
-    padding-top: 6px;
-  }
-
-  .haul-btn {
-    justify-self: start;
-  }
-
-  .haul-checks {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 20px;
+  .haul-card {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 8px;
   }
 
   .haul-img {
     height: 100%;
-    min-height: 168px;
+    min-height: 240px;
+  }
+
+  .haul-body {
+    padding: 18px 16px 12px 20px;
+  }
+
+  .haul-btn {
+    align-self: flex-start;
+    padding: 0 24px;
   }
 }
 
-@media (max-width: 767.98px) {
+/* Phone: stacked, photo on top */
+@media (max-width: 575.98px) {
   .haul {
     padding: 64px 0;
   }
 
-  .haul-item {
-    grid-template-columns: 1fr;
-    grid-template-areas: 'img' 'main' 'checks' 'btn';
-    gap: 16px;
-    padding: 12px 12px 20px;
+  .haul-card {
+    display: flex;
   }
 
   .haul-img {
@@ -195,17 +206,11 @@
     min-height: 0;
   }
 
-  .haul-main,
-  .haul-checks,
-  .haul-btn {
-    margin: 0 8px;
-  }
-
-  .haul-checks {
-    grid-template-columns: 1fr;
+  .haul-body {
+    padding: 20px 10px 8px;
   }
 
   .haul-btn {
-    justify-self: start;
+    align-self: stretch;
   }
 }
