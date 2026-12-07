@@ -11,39 +11,27 @@ export class HaulingSection {
   haulingCards = [
     {
       image: '/images/service-residential.jpg',
-      category: 'For Homes',
+      category: 'For homes',
       title: 'Same-day Residential Hauling',
-      checklist: [
-        'Furniture, mattresses, appliances',
-        'Garage, attic & basement cleanouts',
-        'Estate & downsizing cleanouts',
-        'Yard debris & shed contents'
-      ],
-      linkText: 'Residential services'
+      summary: 'Old furniture, appliances and clutter cleared from your home the same day.',
+      checklist: ['Furniture, mattresses & appliances', 'Store, garage & compound cleanouts', 'Moving & downsizing cleanouts'],
+      linkText: 'Book a pickup',
     },
     {
       image: '/images/service-commercial.jpg',
-      category: 'For Businesses',
+      category: 'For businesses',
       title: 'Commercial Cleanouts',
-      checklist: [
-        'Office, retail & warehouse cleanouts',
-        'E-waste & furniture removal',
-        'After-hours & weekend service',
-        'COI & Net-30 billing available'
-      ],
-      linkText: 'Commercial services'
+      summary: 'Scheduled or one-off clearing for offices, shops, markets and warehouses.',
+      checklist: ['Office, retail & warehouse cleanouts', 'E-waste & furniture removal', 'After-hours & weekend service'],
+      linkText: 'Get a quote',
     },
     {
       image: '/images/service-construction.jpg',
-      category: 'For Job Sites',
+      category: 'For job sites',
       title: 'Construction Hauling',
-      checklist: [
-        'Drywall, lumber, flooring & tile',
-        'Post-renovation debris removal',
-        'Roofing tear-off & site cleanups',
-        'Recurring contractor accounts'
-      ],
-      linkText: 'Construction services'
-    }
+      summary: 'Debris removed from building and renovation sites so work keeps moving.',
+      checklist: ['Blocks, wood, tiles & roofing', 'Post-renovation debris removal', 'Recurring contractor accounts'],
+      linkText: 'Get a quote',
+    },
   ];
 }
