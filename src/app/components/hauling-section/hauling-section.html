@@ -1,49 +1,46 @@
-<section class="hauling-property-section" id="hauling">
+<section class="haul" id="hauling" aria-labelledby="haul-title">
   <div class="container">
-    
-    <!-- Section Header -->
-    <div class="hauling-header text-center mb-5">
-      <div class="badge-pill-light">One crew, every property</div>
-      <h2 class="hauling-title">
-        Every Space Deserves a<br>
-        Cleaner Environment
-      </h2>
-      <p class="hauling-subtitle mx-auto">
+    <div class="haul-head">
+      <div>
+        <span class="badge-pill-light">One crew, every property</span>
+        <h2 class="haul-title" id="haul-title">Every space deserves a cleaner environment</h2>
+      </div>
+      <p class="haul-sub">
         From single-item pickups to full-property cleanouts, one licensed crew handles it all.
       </p>
     </div>
 
-    <!-- One row per property type: text left, picture right -->
-    <div class="hauling-rows">
+    <div class="haul-list">
       @for (card of haulingCards; track card.title) {
-        <article class="hauling-row">
-          <div class="hauling-row-text">
-            <span class="hauling-tag">{{ card.category }}</span>
-            <h3 class="hauling-card-heading">{{ card.title }}</h3>
+        <article class="haul-item">
+          <img [src]="card.image" alt="" class="haul-img" loading="lazy" />
 
-            <ul class="hauling-check-list">
-              @for (check of card.checklist; track check) {
-                <li class="hauling-check-item">
-                  <span class="check-circle-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                  <span>{{ check }}</span>
-                </li>
-              }
-            </ul>
-
-            <a routerLink="/contact" class="hauling-card-action">
-              <span>{{ card.linkText }}</span>
-              <span class="action-arrow" aria-hidden="true">→</span>
-            </a>
+          <div class="haul-main">
+            <span class="haul-tag">{{ card.category }}</span>
+            <h3 class="haul-name">{{ card.title }}</h3>
+            <p class="haul-summary">{{ card.summary }}</p>
           </div>
 
-          <img [src]="card.image" [alt]="card.title" class="hauling-row-img" />
+          <ul class="haul-checks">
+            @for (check of card.checklist; track check) {
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                {{ check }}
+              </li>
+            }
+          </ul>
+
+          <a routerLink="/contact" class="haul-btn">
+            {{ card.linkText }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </article>
       }
     </div>
-
   </div>
 </section>
