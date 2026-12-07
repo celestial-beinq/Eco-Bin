@@ -10,35 +10,38 @@
       </p>
     </div>
 
-    <div class="haul-list">
-      @for (card of haulingCards; track card.title) {
-        <article class="haul-item">
-          <img [src]="card.image" alt="" class="haul-img" loading="lazy" />
-
-          <div class="haul-main">
+    <div class="haul-grid">
+      @for (card of haulingCards; track card.title; let i = $index) {
+        <article class="haul-card">
+          <div class="haul-media">
+            <img [src]="card.image" alt="" class="haul-img" loading="lazy" />
             <span class="haul-tag">{{ card.category }}</span>
-            <h3 class="haul-name">{{ card.title }}</h3>
-            <p class="haul-summary">{{ card.summary }}</p>
           </div>
 
-          <ul class="haul-checks">
-            @for (check of card.checklist; track check) {
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                {{ check }}
-              </li>
-            }
-          </ul>
+          <div class="haul-body">
+            <span class="haul-num" aria-hidden="true">0{{ i + 1 }}</span>
+            <h3 class="haul-name">{{ card.title }}</h3>
+            <p class="haul-summary">{{ card.summary }}</p>
 
-          <a routerLink="/contact" class="haul-btn">
-            {{ card.linkText }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
+            <ul class="haul-checks">
+              @for (check of card.checklist; track check) {
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ check }}
+                </li>
+              }
+            </ul>
+
+            <a routerLink="/contact" class="haul-btn">
+              {{ card.linkText }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
         </article>
       }
     </div>
