@@ -149,11 +149,22 @@
 
 @media (max-width: 1199.98px) {
   .haul-item {
-    grid-template-columns: 180px minmax(0, 1fr) auto;
+    grid-template-columns: 220px minmax(0, 1fr);
     grid-template-areas:
-      'img main btn'
-      'img checks btn';
+      'img main'
+      'img checks'
+      'img btn';
+    align-items: start;
     gap: 14px 28px;
+    padding: 14px 24px 14px 14px;
+  }
+
+  .haul-main {
+    padding-top: 6px;
+  }
+
+  .haul-btn {
+    justify-self: start;
   }
 
   .haul-checks {
